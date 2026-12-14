@@ -1,6 +1,6 @@
 # Designnotizen
 
-Leitidee: **Red de metro.** Die Unidad heißt „Mi mundo y yo“ und dreht sich um Stadt, Viertel und Wege. Die Seite übernimmt deshalb die Sprache spanischer Metro-Beschilderung: Die drei Klausurbereiche sind Linien, die Themen sind Stationen, der Lernstand ist der Füllgrad der Station.
+Leitidee: **Red de metro.** Die Seite übernimmt die Sprache spanischer Metro-Beschilderung: Die Klausurbereiche sind Linien, die Themen sind Stationen, der Lernstand ist der Füllgrad der Station.
 
 - **Das eine laute Element:** die Anzeigetafel „Próxima parada“ auf der Startseite (dunkles Schild, große Schmalschrift, Linienbadge). Alles andere bleibt ruhig.
 - **Linien** (Farbe trägt Bedeutung, nicht Dekoration): H Hörverstehen `#C8236A`, V Vocabulario `#1F5FBF`, G Gramática `#C46200`, T Textproducción `#14905A`.

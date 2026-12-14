@@ -45,7 +45,7 @@ export function render(app) {
         h('button', {
           class: 'btn', onclick: async () => {
             const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
-            const a = h('a', { href: URL.createObjectURL(blob), download: `spanisch-unidad2-${state.xpDay ? new Date().toISOString().slice(0, 10) : ''}.json` });
+            const a = h('a', { href: URL.createObjectURL(blob), download: `spanisch-wps-${state.xpDay ? new Date().toISOString().slice(0, 10) : ''}.json` });
             document.body.append(a); a.click(); a.remove();
             markSaved();
           },

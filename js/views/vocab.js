@@ -40,9 +40,9 @@ export function renderMenu(app) {
   const u1Stats = u1Secs.map((s) => sectionStats(s.id));
   const u1Solid = u1Stats.reduce((n, x) => n + x.solid, 0), u1Total = u1Stats.reduce((n, x) => n + x.total, 0), u1Due = u1Stats.reduce((n, x) => n + (x.due || 0), 0);
   const u1Box = h('details', { class: 'u1-box', open: u1Secs.some((s) => selected.has(s.id)) || u1Due > 0 || null },
-    h('summary', {}, h('span', { class: 'u1-title' }, 'Unidad 1 ', h('span', { class: 'de-sub' }, 'Wiederholen')),
+    h('summary', {}, h('span', { class: 'u1-title' }, 'Wiederholung ', h('span', { class: 'de-sub' }, 'Früherer Wortschatz')),
       h('small', {}, `${u1Solid} von ${u1Total} sicher${u1Due ? `, ${u1Due} fällig` : ''}`)),
-    h('p', { class: 'small muted u1-note' }, 'Das ist der Wortschatz aus Unidad 1. Er gehört nicht zum neuen Stoff, du brauchst ihn aber in Unidad 2 und in der Klausur. Öffne diesen Bereich, wenn du ihn wiederholen möchtest. Mit den Fächern fällige Wörter kommen von allein in der Wiederholung vor.'),
+    h('p', { class: 'small muted u1-note' }, 'Das ist Wortschatz aus einem früheren Thema. Er gehört nicht zum neuen Stoff, du brauchst ihn aber weiterhin. Öffne diesen Bereich, wenn du ihn wiederholen möchtest. Mit den Fächern fällige Wörter kommen von allein in der Wiederholung vor.'),
     h('div', { class: 'sections' }, u1Secs.map(secCard)));
   const refreshModes = () => {
     const secs = [...selected].join(',');
@@ -55,13 +55,13 @@ export function renderMenu(app) {
   app.append(
     h('section', { class: 'panel' },
       h('h1', {}, lineBadge('V', 'big'), 'Vocabulario ', h('span', { class: 'de-sub' }, 'Vokabeln')),
-      h('p', { class: 'muted' }, 'Unidad 2: Lehrbuch S. 285–295 (¡Vamos! bis Texto C). Dazu die Vokabeln aus Unidad 1 (S. 277–285), die du für Unidad 2 brauchst.'),
+      h('p', { class: 'muted' }, 'Der Wortschatz des aktuellen Themas. Dazu Vokabeln aus früheren Themen, die du weiterhin brauchst.'),
       due ? h('a', { class: 'btn primary block', href: '#/vocabulario/repaso/todo' }, `🔁 ${due} fällige Vokabel${due === 1 ? '' : 'n'} wiederholen (+5 XP Bonus pro Wort)`) :
         h('p', { class: 'ok-note' }, '✓ Heute ist nichts zur Wiederholung fällig.'),
     ),
     h('section', { class: 'panel' },
       h('h2', {}, '1. Elige las partes. ', h('span', { class: 'de-sub' }, 'Wähle die Teile.')),
-      h('h3', { class: 'unit-head' }, 'Unidad 2 ', h('span', { class: 'de-sub' }, 'Der Wortschatz für die Klausur')),
+      h('h3', { class: 'unit-head' }, 'Aktuelles Thema ', h('span', { class: 'de-sub' }, 'Der Wortschatz für die Klausur')),
       h('div', { class: 'sections' }, SECTIONS.filter((s) => !isU1(s)).map(secCard)),
       u1Box,
       h('h2', {}, '2. Elige un modo. ', h('span', { class: 'de-sub' }, 'Wähle eine Übungsform.')),

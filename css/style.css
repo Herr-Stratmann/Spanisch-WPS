@@ -610,7 +610,7 @@ p.how { color: var(--ink); font-size: 1rem; }
 body.typing .split-text { position: static; }
 body.typing .write-split textarea.write { height: auto; min-height: 200px; }
 
-/* Vokabeln: Unidad 2 und Unidad 1 getrennt */
+/* Vokabeln: aktuelles Thema und Wiederholung getrennt */
 .unit-head { margin: 4px 0 8px; font-size: 1.3rem; }
 .u1-box { margin: 6px 0 18px; border-top: 3px solid var(--rail); padding-top: 12px; }
 .u1-box > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; cursor: pointer; list-style: none; padding: 8px 4px; min-height: 44px; }

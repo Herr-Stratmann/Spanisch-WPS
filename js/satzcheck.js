@@ -13,7 +13,7 @@ import { VOCAB } from './data/vocab.js';
 import { EX2 } from './data/exercises2.js';
 
 // ---------- Verbformen ----------
-// aus den Konjugationstabellen der Übungen, ergänzt um häufige Verben der Unidad
+// aus den Konjugationstabellen der Übungen, ergänzt um häufige Verben des Kurses
 const TABLES = {
   ser: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
   vivir: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'],
@@ -49,7 +49,7 @@ const TABLES = {
   creer: ['creo', 'crees', 'cree', 'creemos', 'creéis', 'creen'],
 };
 for (const list of Object.values(EX)) for (const it of list) if (it.t === 'tab' && it.a?.length === 6) TABLES[it.verb] = it.a;
-// Regelmäßige Verben aus Unidad 1 (Lista cronológica), damit „Nosotros quedo …“ auffällt.
+// Weitere regelmäßige Verben, damit „Nosotros quedo …“ auffällt.
 // Verben, deren Formen auch Nomen sind (charla, forma, uso, repaso, recibo, mando), bleiben bewusst draußen.
 const ENDINGS = { ar: ['o', 'as', 'a', 'amos', 'áis', 'an'], er: ['o', 'es', 'e', 'emos', 'éis', 'en'], ir: ['o', 'es', 'e', 'imos', 'ís', 'en'] };
 for (const inf of ['quedar', 'necesitar', 'practicar', 'organizar', 'preparar', 'comprender', 'escribir']) {
@@ -426,7 +426,7 @@ export function plausibility(text) {
   const words = T.filter((t, i) => !(i > 0 && /^\p{Lu}/u.test(t.o)));
   const unknown = words.filter((t) => !KNOWN.has(stem(t.w)));
   if (words.length && unknown.length / words.length > 0.5) {
-    return `Die Seite erkennt die meisten Wörter nicht (z. B. „${unknown[0].o}“). Schreib einen Satz auf Spanisch mit Wörtern aus Unidad 1 und 2.`;
+    return `Die Seite erkennt die meisten Wörter nicht (z. B. „${unknown[0].o}“). Schreib einen Satz auf Spanisch mit Wörtern aus dem aktuellen Thema.`;
   }
   return null;
 }

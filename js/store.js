@@ -3,7 +3,7 @@
 import { VOCAB } from './data/vocab.js';
 import { GRAMMAR } from './data/topics.js';
 
-const KEY = 'ef-espanol-unidad2-v1';
+const KEY = 'wps-espanol-v1';
 export const DAILY_GOAL = 100;      // XP pro Tag für „Meta del día“
 export const STREAK_MIN_XP = 30;    // so viel XP braucht ein Tag, damit er für die Racha zählt
 const INTERVALS = [0, 1, 2, 4, 7, 14]; // Tage bis zur nächsten Wiederholung je Karteikasten-Fach

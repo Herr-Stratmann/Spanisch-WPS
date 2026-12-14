@@ -89,7 +89,7 @@ export function renderNetwork(app) {
     h('nav', { class: 'crumbs' }, h('a', { href: '#/' }, '‹ Inicio')),
     h('header', { class: 'page-head' },
       h('h1', {}, 'Red de metro ', h('span', { class: 'de-sub' }, 'Das ganze Netz')),
-      h('p', {}, 'Unidad 2, Mi mundo y yo. Jede Linie ist ein Bereich der Klausur, jede Station ein Thema. Hake ab, was du schon sicher kannst.'),
+      h('p', {}, 'Jede Linie ist ein Bereich der Klausur, jede Station ein Thema. Hake ab, was du schon sicher kannst.'),
       legend()),
     h('div', { class: 'network' },
       metroLine('H', TEXTS.map((t) => ({ label: t.title, sub: `Thema: ${t.theme}`, level: topicLevel('hoeren:' + t.id), href: `#/hoeren/${t.id}`, can: 'h-' + t.id }))),

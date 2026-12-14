@@ -1,13 +1,13 @@
-# ¡A practicar! – Lernseite Spanisch EF, Unidad 2
+# ¡A practicar! – Lernseite Spanisch Wahlpflicht 9/10
 
-Interaktive Lern-, Übungs- und Wiederholungsseite zu ¡A tope!, Unidad 2 „Mi mundo y yo“.
+Interaktive Lern-, Übungs- und Wiederholungsseite für den Wahlpflichtunterricht Spanisch, Klasse 9/10.
 Statische Seite (HTML, CSS, JavaScript), ohne Server, ohne Anmeldung, ohne externe Schriftarten. Einziger externer Dienst ist die freiwillige Sprachprüfung mit LanguageTool bei den Schreibaufgaben (siehe unten).
 
 ## Veröffentlichen mit GitHub Pages
 
 1. Im Repository: **Settings → Pages**
 2. *Source*: „Deploy from a branch“, Branch `main`, Ordner `/ (root)` → **Save**
-3. Nach ein bis zwei Minuten ist die Seite unter `https://herr-stratmann.github.io/Spanisch_EF0/` erreichbar.
+3. Nach ein bis zwei Minuten ist die Seite unter `https://herr-stratmann.github.io/Spanisch-WPS/` erreichbar.
 
 Alternativ in Netlify das Repository verbinden (kein Build-Befehl, Publish-Verzeichnis `/`).
 
@@ -27,7 +27,7 @@ und dann `http://localhost:8000` öffnen. (Direktes Öffnen der `index.html` per
 
 | Datei | Inhalt |
 | --- | --- |
-| `js/data/vocab.js` | Vokabeln je Abschnitt (Unidad 2: ¡Vamos!, Texto A–C; Unidad 1: Hablamos español, Texto A–C) |
+| `js/data/vocab.js` | Vokabeln je Abschnitt/Thema |
 | `js/data/topics.js` | Grammatikthemen mit Kurzerklärung, Fundstelle und Ich-kann-Satz, Checkliste |
 | `js/data/checkin.js` | Aufgaben des Check-ins |
 | `js/data/exercises.js` | Grammatikübungen je Station (Lücken, Auswahl, Konjugationstabellen), Zahlengenerator |
