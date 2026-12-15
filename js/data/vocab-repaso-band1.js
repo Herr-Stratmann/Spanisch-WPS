@@ -3,32 +3,58 @@
 // Nur die fett/schwarz gedruckten Haupteinträge, keine blauen Beispielsätze, keine
 // Synonym-/Antonym-/Fremdsprachen-Hinweise (die stehen nur zum Lernen im Buch, nicht hier).
 //
+// Einteilung nach Primer paso / Bloque A / B / (C), wie im Buch selbst, genauso fein wie bei
+// Band 2 Unidad 1 (SECTIONS 'primer'/'a'/'b' weiter oben in dieser Datei). Unidad 1 hat im Buch
+// keine Primer-paso-/Bloque-Gliederung (es ist die Einstiegseinheit) und bleibt deshalb ein Block.
+// Unidad 6 hat als einzige Einheit zusätzlich einen Bloque C.
+// Die Grenzen richten sich nach der roten Zwischenüberschrift im Fließtext, nicht nach der
+// Kapitelzahl am Seitenrand: Die letzten Einträge eines Bloques laufen im Buch oft auf die
+// nächste Seite (schon mit der Kapitelziffer der Folgeeinheit) weiter, bevor die neue
+// Zwischenüberschrift kommt; diese Resteinträge zählen noch zum vorherigen Abschnitt.
+//
 // Format identisch zu js/data/vocab.js, damit es sich direkt einfügen lässt:
 //   SECTIONS: { id, title, sub, page }   – id beginnt mit "b1", damit js/views/vocab.js
 //                                          (isU1 = s.id.startsWith('b1')) die Sektion automatisch
 //                                          in den Wiederholungsteil "Wiederholung, Band 1, früherer Wortschatz" einsortiert.
 //   RAW:      { sectionId: [[spanisch, deutsch], ...] }
 //
-// Granularität bewusst pro Unidad (nicht pro Primer paso/Bloque), weil die Unidad-Grenzen anhand der
-// nummerierten Kapitelreiter im PDF eindeutig zu erkennen sind, die Bloque-Grenzen mitten im Fließtext dagegen
-// nicht zuverlässig aus der Erinnerung zu rekonstruieren waren. Bei Bedarf lässt sich das später anhand der
-// PDF-Seiten feiner in b1u1-pp/-a/-b usw. aufteilen.
-//
-// Einbau in js/data/vocab.js: siehe unten, Abschnitt "Band 1, Wiederholung" (bereits eingebaut).
+// Einbau in js/data/vocab.js: siehe dort, Abschnitt "Band 1, Wiederholung" (bereits eingebaut).
 
 export const REPASO_SECTIONS = [
   { id: 'b1u1', title: 'U1 Unidad 1', sub: '¡Hola! ¿Qué tal? – sich vorstellen, Zahlen, Telefonnummer', page: 'Band I, S. 186–187' },
-  { id: 'b1u2', title: 'U1 Unidad 2', sub: 'Familie, Freunde, Haustiere, Herkunft, Sprachen', page: 'Band I, S. 187–189' },
-  { id: 'b1u3', title: 'U1 Unidad 3', sub: 'Stadt, Viertel, Wohnung, Wegbeschreibung', page: 'Band I, S. 190–193' },
-  { id: 'b1u4', title: 'U1 Unidad 4', sub: 'Freizeit, Hobbys, Uhrzeit, Wochentage', page: 'Band I, S. 194–196' },
-  { id: 'b1u5', title: 'U1 Unidad 5', sub: 'Schule, Schulsachen, Tagesablauf', page: 'Band I, S. 197–201' },
-  { id: 'b1u6', title: 'U1 Unidad 6', sub: 'Feste, Einladungen, Essen und Einkaufen', page: 'Band I, S. 202–205' },
-  { id: 'b1u7', title: 'U1 Unidad 7', sub: 'Reisen, Verkehrsmittel, Wetter, Urlaub', page: 'Band I, S. 206–209' },
-  { id: 'b1u8', title: 'U1 Unidad 8', sub: 'Kleidung, Farben, Aussehen, im Geschäft', page: 'Band I, S. 210–212' },
+
+  { id: 'b1u2-pp', title: 'U1 Unidad 2', sub: 'Primer paso – Familie', page: 'Band I, S. 187–188' },
+  { id: 'b1u2-a', title: 'U1 Unidad 2', sub: 'Bloque A – Freunde, Herkunft, Sprachen', page: 'Band I, S. 188–189' },
+  { id: 'b1u2-b', title: 'U1 Unidad 2', sub: 'Bloque B – Wochenende, Uhrzeit, Hunger', page: 'Band I, S. 189–190' },
+
+  { id: 'b1u3-pp', title: 'U1 Unidad 3', sub: 'Primer paso – Stadtviertel, Gebäude', page: 'Band I, S. 190' },
+  { id: 'b1u3-a', title: 'U1 Unidad 3', sub: 'Bloque A – Wohnung, Möbel, Meinung', page: 'Band I, S. 191–193' },
+  { id: 'b1u3-b', title: 'U1 Unidad 3', sub: 'Bloque B – Wegbeschreibung, Essen', page: 'Band I, S. 193–194' },
+
+  { id: 'b1u4-pp', title: 'U1 Unidad 4', sub: 'Primer paso – Freizeit, Hobbys', page: 'Band I, S. 194–195' },
+  { id: 'b1u4-a', title: 'U1 Unidad 4', sub: 'Bloque A – Vorlieben, Wochentage, Fernsehen', page: 'Band I, S. 195–196' },
+  { id: 'b1u4-b', title: 'U1 Unidad 4', sub: 'Bloque B – Uhrzeit, Verabredungen', page: 'Band I, S. 196–197' },
+
+  { id: 'b1u5-pp', title: 'U1 Unidad 5', sub: 'Primer paso – Schulsachen', page: 'Band I, S. 197–198' },
+  { id: 'b1u5-a', title: 'U1 Unidad 5', sub: 'Bloque A – Schulfächer, im Unterricht', page: 'Band I, S. 198–199' },
+  { id: 'b1u5-b', title: 'U1 Unidad 5', sub: 'Bloque B – Tagesablauf, Reisen', page: 'Band I, S. 200–201' },
+
+  { id: 'b1u6-pp', title: 'U1 Unidad 6', sub: 'Primer paso – Monate, Feste', page: 'Band I, S. 202' },
+  { id: 'b1u6-a', title: 'U1 Unidad 6', sub: 'Bloque A – Einladung, Party', page: 'Band I, S. 202–203' },
+  { id: 'b1u6-b', title: 'U1 Unidad 6', sub: 'Bloque B – Einkaufen, Zutaten', page: 'Band I, S. 203–204' },
+  { id: 'b1u6-c', title: 'U1 Unidad 6', sub: 'Bloque C – Im Restaurant', page: 'Band I, S. 204–206' },
+
+  { id: 'b1u7-pp', title: 'U1 Unidad 7', sub: 'Primer paso – Land, Geographie', page: 'Band I, S. 206' },
+  { id: 'b1u7-a', title: 'U1 Unidad 7', sub: 'Bloque A – Reisen, Wetter', page: 'Band I, S. 206–208' },
+  { id: 'b1u7-b', title: 'U1 Unidad 7', sub: 'Bloque B – Unterwegs, Unfall', page: 'Band I, S. 208–209' },
+
+  { id: 'b1u8-pp', title: 'U1 Unidad 8', sub: 'Primer paso – Kleidung, Jahreszeiten', page: 'Band I, S. 210' },
+  { id: 'b1u8-a', title: 'U1 Unidad 8', sub: 'Bloque A – Farben, im Geschäft', page: 'Band I, S. 210–211' },
+  { id: 'b1u8-b', title: 'U1 Unidad 8', sub: 'Bloque B – Vorfall, Aussehen', page: 'Band I, S. 212' },
 ];
 
 export const REPASO_RAW = {
-  'b1u1': [
+  b1u1: [
     ['¡Hola!', 'Hallo!'],
     ['¿Qué tal?', "Wie geht's?"],
     ['¿Qué...?', 'Was...?'],
@@ -106,7 +132,8 @@ export const REPASO_RAW = {
     ['el taxi', 'das Taxi'],
     ['el animal', 'das Tier'],
   ],
-  'b1u2': [
+
+  'b1u2-pp': [
     ['el mundo', 'die Welt'],
     ['mi', 'mein/meine'],
     ['la ciudad', 'die Stadt'],
@@ -125,6 +152,8 @@ export const REPASO_RAW = {
     ['tu', 'dein/deine'],
     ['sí', 'ja'],
     ['no', 'nein; nicht'],
+  ],
+  'b1u2-a': [
     ['la familia', 'die Familie'],
     ['con', 'mit'],
     ['el acento', 'der Akzent'],
@@ -173,6 +202,10 @@ export const REPASO_RAW = {
     ['el inglés', 'Englisch; die englische Sprache'],
     ['el alemán', 'Deutsch; die deutsche Sprache'],
     ['¿qué idiomas hablas?', 'Welche Sprachen sprichst du?'],
+    ['la foto', 'das Foto'],
+    ['la persona', 'die Person'],
+  ],
+  'b1u2-b': [
     ['hablar de algo/alguien', 'über etw./jdn sprechen'],
     ['sus', 'seine; ihre; Ihre (Pl.)'],
     ['tus', 'deine (Pl.)'],
@@ -190,8 +223,6 @@ export const REPASO_RAW = {
     ['la excursión', 'der Ausflug'],
     ['la bicicleta', 'das Fahrrad'],
     ['en bicicleta', 'mit dem Fahrrad'],
-  ],
-  'b1u3': [
     ['el primo/la prima', 'der Cousin/die Cousine'],
     ['¿Por qué...?', 'Warum...?'],
     ['preguntar', 'fragen'],
@@ -202,6 +233,9 @@ export const REPASO_RAW = {
     ['el enemigo/la enemiga', 'der Feind/die Feindin'],
     ['¡Qué fuerte! (col.)', 'Krass!'],
     ['tener gracia', 'lustig sein'],
+  ],
+
+  'b1u3-pp': [
     ['el barrio', 'das (Stadt)Viertel'],
     ['el museo', 'das Museum'],
     ['la farmacia', 'die Apotheke'],
@@ -227,10 +261,12 @@ export const REPASO_RAW = {
     ['el dormitorio', 'das Schlafzimmer'],
     ['¡Qué emoción!', 'Wie aufregend!'],
     ['la mudanza', 'der Umzug'],
+  ],
+  'b1u3-a': [
     ['nuevo,-a', 'neu'],
     ['el vecino/la vecina', 'der Nachbar/die Nachbarin'],
     ['raro,-a', 'seltsam'],
-    ['estar (irr.)', 'sich befinden; sein; sich fühlen'],
+    ['estar (irr.)', 'sich befinden; sein; sich fühlen; da sein'],
     ['fatal', 'sehr schlecht'],
     ['¡Es verdad!', 'Das stimmt!'],
     ['ya', 'schon'],
@@ -273,13 +309,13 @@ export const REPASO_RAW = {
     ['esta tarde', 'heute Nachmittag'],
     ['vale', 'einverstanden; O. K.'],
     ['vive', 'er/sie/es lebt; er/sie/es wohnt'],
-    ['primero(a),-a', 'erste,-r,-s'],
+    ['primero,-a', 'erste,-r,-s'],
+    ['primero,-a / segundo,-a / tercer(o),-a / cuarto,-a / quinto,-a / sexto,-a / séptimo,-a / octavo,-a / noveno,-a / décimo,-a', 'die Ordnungszahlen 1.–10.'],
     ['la cama', 'das Bett'],
     ['la mesa', 'der Tisch'],
     ['el armario', 'der Schrank'],
     ['el ordenador', 'der Computer'],
     ['la puerta', 'die Tür; das Tor'],
-    ['primero,-a / segundo,-a / tercer(o),-a / cuarto,-a / quinto,-a / sexto,-a / séptimo,-a / octavo,-a / noveno,-a / décimo,-a', 'die Ordnungszahlen 1.–10.'],
     ['la silla', 'der Stuhl'],
     ['debajo de', 'unter'],
     ['encima de', 'auf'],
@@ -289,6 +325,8 @@ export const REPASO_RAW = {
     ['a la derecha (de)', 'rechts (von)'],
     ['a la izquierda (de)', 'links (von)'],
     ['el señor', 'der Herr'],
+  ],
+  'b1u3-b': [
     ['moderno,-a', 'modern'],
     ['lejos (de)', 'weit entfernt (von)'],
     ['interesante', 'interessant'],
@@ -313,8 +351,6 @@ export const REPASO_RAW = {
     ['girar', 'abbiegen'],
     ['antiguo,-a', 'alt; altertümlich'],
     ['al final', 'zum Schluss; am Ende'],
-  ],
-  'b1u4': [
     ['aquí', 'hier'],
     ['terminar', 'beenden; enden'],
     ['la comida', 'das Essen'],
@@ -328,6 +364,9 @@ export const REPASO_RAW = {
     ['la línea', 'die Linie'],
     ['a', 'nach; (hin) zu'],
     ['¿Adónde?', 'Wohin?'],
+  ],
+
+  'b1u4-pp': [
     ['el tiempo libre', 'die Freizeit'],
     ['el tiempo', 'die Zeit'],
     ['libre', 'frei'],
@@ -352,6 +391,8 @@ export const REPASO_RAW = {
     ['a mí no', 'ich nicht'],
     ['a mí tampoco', 'ich auch nicht'],
     ['a mí sí', 'mir ja/schon; ich ja/schon'],
+  ],
+  'b1u4-a': [
     ['la encuesta', 'die Umfrage'],
     ['necesitar algo', 'etw. brauchen'],
     ['la ayuda', 'die Hilfe'],
@@ -392,6 +433,14 @@ export const REPASO_RAW = {
     ['el programa', 'das (Fernseh)Programm; die (Fernseh)Sendung'],
     ['gracias', 'danke'],
     ['por la mañana', 'am Morgen; am Vormittag'],
+    ['la actividad', 'die Aktivität; die Beschäftigung'],
+    ['vivir', 'leben, wohnen'],
+    ['¡Oye!', 'Hör mal!'],
+    ['casi', 'fast'],
+    ['a la semana', 'pro Woche'],
+    ['le gusta algo/hacer algo', 'ihm/ihr gefällt etw./er/sie macht etw. gerne'],
+  ],
+  'b1u4-b': [
     ['el plan', 'der Plan'],
     ['¿Qué hora es?', 'Wie spät ist es?'],
     ['en punto', 'Punkt...'],
@@ -404,8 +453,6 @@ export const REPASO_RAW = {
     ['de la noche', 'abends; nachts'],
     ['¿A qué hora...?', 'Um wie viel Uhr...?'],
     ['a la(s).../a la...', 'um...'],
-  ],
-  'b1u5': [
     ['recibir algo', 'etw. empfangen'],
     ['el mensaje', 'die Nachricht'],
     ['tener que hacer algo', 'etw. tun müssen'],
@@ -433,6 +480,9 @@ export const REPASO_RAW = {
     ['el baloncesto', 'der Basketball'],
     ['¿Por qué no?', 'Warum nicht?'],
     ['perfecto,-a', 'perfekt'],
+  ],
+
+  'b1u5-pp': [
     ['el día a día', 'der Alltag'],
     ['el patio', 'der Hof; der Schulhof'],
     ['el aula (f.)', 'der Klassenraum'],
@@ -450,6 +500,8 @@ export const REPASO_RAW = {
     ['el lápiz', 'der Bleistift; der Buntstift'],
     ['la calculadora', 'der Taschenrechner'],
     ['¿Cuántos,-as...?', 'Wie viele...?'],
+  ],
+  'b1u5-a': [
     ['el alumno/la alumna', 'der Schüler/die Schülerin'],
     ['el e-mail', 'die E-Mail'],
     ['el horario', 'der Stundenplan'],
@@ -499,6 +551,8 @@ export const REPASO_RAW = {
     ['el secreto', 'das Geheimnis'],
     ['perder (-ie-) algo/a alguien', 'etw./jdn verlieren'],
     ['vuestro,-a', 'euer/eure'],
+  ],
+  'b1u5-b': [
     ['quedarse', 'bleiben; sich aufhalten'],
     ['después de (+ inf.)', 'nachdem'],
     ['desayunar algo', 'etw. frühstücken'],
@@ -550,13 +604,16 @@ export const REPASO_RAW = {
     ['el pie', 'der Fuß'],
     ['estar de acuerdo', 'einverstanden sein'],
   ],
-  'b1u6': [
+
+  'b1u6-pp': [
     ['el mes', 'der Monat'],
     ['Nochevieja', 'Silvester'],
     ['empezar (-ie-)', 'anfangen; beginnen'],
     ['la Navidad', 'Weihnachten'],
     ['el curso', 'der Kurs; der Unterricht'],
     ['celebrar algo', 'etw. feiern'],
+  ],
+  'b1u6-a': [
     ['organizar algo', 'etw. organisieren'],
     ['la información', 'die Information'],
     ['el lugar', 'der Ort; der Platz'],
@@ -582,6 +639,8 @@ export const REPASO_RAW = {
     ['divertido,-a', 'lustig'],
     ['¡Que lo pases bien!', 'Viel Spaß!'],
     ['hay que...', 'man muss...'],
+  ],
+  'b1u6-b': [
     ['el aceite', 'das Öl'],
     ['el huevo', 'das Ei'],
     ['la sal', 'das Salz'],
@@ -612,6 +671,8 @@ export const REPASO_RAW = {
     ['mejor', 'besser'],
     ['llevar algo', 'etw. tragen; mitnehmen; hinbringen'],
     ['el ingrediente', 'die Zutat'],
+  ],
+  'b1u6-c': [
     ['diferente', 'anders; verschieden'],
     ['llegar', '(an)kommen'],
     ['feliz', 'glücklich'],
@@ -664,8 +725,6 @@ export const REPASO_RAW = {
     ['el jamón', 'der Schinken'],
     ['especial', 'besonders'],
     ['el tiramisú', 'das Tiramisu'],
-  ],
-  'b1u7': [
     ['el refresco', 'das Erfrischungsgetränk'],
     ['caliente', 'warm; heiß'],
     ['salado,-a', 'salzig'],
@@ -673,6 +732,9 @@ export const REPASO_RAW = {
     ['el primer plato', 'die Vorspeise'],
     ['el plato', 'der Teller; das Gericht'],
     ['el segundo plato', 'das Hauptgericht'],
+  ],
+
+  'b1u7-pp': [
     ['un millón', 'eine Million'],
     ['el/la habitante', 'der Einwohner/die Einwohnerin'],
     ['la capital', 'die Hauptstadt'],
@@ -690,6 +752,8 @@ export const REPASO_RAW = {
     ['la diferencia', 'der Unterschied; die Ungleichheit'],
     ['a partir de', 'von... an; ab (+ Zeitpunkt)'],
     ['el edificio', 'das Gebäude; das Wohnhaus'],
+  ],
+  'b1u7-a': [
     ['ahí', 'da'],
     ['menos (que)', 'weniger (als)'],
     ['organizado,-a', 'ordentlich; organisiert'],
@@ -746,6 +810,8 @@ export const REPASO_RAW = {
     ['el grado', 'der Grad'],
     ['hace calor', 'es ist warm'],
     ['bajo cero', 'minus'],
+  ],
+  'b1u7-b': [
     ['ayer', 'gestern'],
     ['el hotel', 'das Hotel'],
     ['la aventura', 'das Abenteuer'],
@@ -788,7 +854,8 @@ export const REPASO_RAW = {
     ['hacer senderismo', 'wandern'],
     ['durante (+ sust.)', 'während (+ Subst.)'],
   ],
-  'b1u8': [
+
+  'b1u8-pp': [
     ['pasar', 'geschehen; passieren'],
     ['el vestido', 'das Kleid'],
     ['el abrigo', 'der Mantel'],
@@ -812,6 +879,8 @@ export const REPASO_RAW = {
     ['la primavera', 'der Frühling'],
     ['el otoño', 'der Herbst'],
     ['el invierno', 'der Winter'],
+  ],
+  'b1u8-a': [
     ['el color', 'die Farbe'],
     ['marrón', 'braun'],
     ['verde', 'grün'],
@@ -856,6 +925,8 @@ export const REPASO_RAW = {
     ['estar enfermo,-a', 'krank sein'],
     ['aquel, aquella, aquellos, aquellas', 'jener, jene, jenes'],
     ['el desfile de moda', 'die Modenschau'],
+  ],
+  'b1u8-b': [
     ['gran (vor Nomen)', 'groß; großartig'],
     ['decidir algo', 'etw. entscheiden; etw. beschließen'],
     ['último,-a', 'letzte,-r,-s'],
