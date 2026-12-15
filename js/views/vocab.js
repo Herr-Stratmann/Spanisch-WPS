@@ -1,5 +1,5 @@
 import { state, save, recordAnswer, vocabResult, sectionStats, dayNum, dueCount, topicLevel } from '../store.js';
-import { VOCAB, SECTIONS, CURRENT, PLAN_BAND1 } from '../data/vocab.js';
+import { VOCAB, SECTIONS, CURRENT, PLAN_BAND1, TYPES } from '../data/vocab.js';
 import { fill, h, task, shuffle, checkTyped, levelDots, emptyHint } from '../ui.js';
 import { accentBar } from './checkin.js';
 import { lineBadge } from '../lines.js';
@@ -12,8 +12,11 @@ const MODES = {
   kennen: { icon: '🃏', es: 'Conocer', de: 'Kennenlernen', info: 'Karteikarten umdrehen. Ohne Punkte, nur zum Einprägen.' },
   erkennen: { icon: '👀', es: 'Reconocer', de: 'Erkennen (ES → DE)', info: 'Spanisches Wort sehen, deutsche Bedeutung auswählen.' },
   schreiben: { icon: '⌨️', es: 'Escribir', de: 'Schreiben (DE → ES)', info: 'Deutsches Wort sehen, spanisch eintippen – mit Artikel und Akzenten.' },
+  juego: { icon: '🎲', es: 'Jugar', de: 'Memory-Spiel', info: 'Finde die Paare: spanisches Wort und deutsche Bedeutung. Zur Abwechslung.' },
 };
 const SESSION_LEN = 10;
+const isOld = (v) => v.sec.startsWith('b1');
+const zufallOf = (t) => VOCAB.filter((v) => isOld(v) && (t === 'todo' || v.type === t));
 
 let selected = null;
 
@@ -44,7 +47,17 @@ export function renderMenu(app) {
     h('summary', {}, h('span', { class: 'u1-title' }, 'Wiederholung ', h('span', { class: 'de-sub' }, 'Band 1, früherer Wortschatz')),
       h('small', {}, u1Total ? `${u1Solid} von ${u1Total} sicher${u1Due ? `, ${u1Due} fällig` : ''}` : 'Wörter folgen')),
     h('p', { class: 'small muted u1-note' }, 'Das ist Wortschatz aus einem früheren Thema. Er gehört nicht zum neuen Stoff, du brauchst ihn aber weiterhin. Öffne diesen Bereich, wenn du ihn wiederholen möchtest. Mit den Fächern fällige Wörter kommen von allein in der Wiederholung vor.'),
-    u1Secs.length ? h('div', { class: 'sections' }, u1Secs.map(secCard)) : h('div', {}, h('p', { class: 'small' }, 'Die Vokabeln aus Band 1 kommen nach und nach. So sind sie eingeteilt:'), planList));
+    u1Secs.length ? h('div', {}, zufallBox(), h('div', { class: 'sections' }, u1Secs.map(secCard))) : h('div', {}, h('p', { class: 'small' }, 'Die Vokabeln aus Band 1 kommen nach und nach. So sind sie eingeteilt:'), planList));
+  function zufallBox() {
+    const sel = h('select', { id: 'zt', 'aria-label': 'Wortart' }, TYPES.map((t) => h('option', { value: t.id }, `${t.label} (${zufallOf(t.id).length})`)));
+    return h('div', { class: 'panel zufall' },
+      h('h3', {}, 'Wiederholen ', h('span', { class: 'de-sub' }, 'Zufällige Wörter aus Band 1')),
+      h('p', { class: 'small muted' }, 'Ohne Unidad: Du bekommst Wörter aus allen Abschnitten gemischt. Wähle eine Wortart, wenn du zum Beispiel nur Verben üben möchtest.'),
+      h('label', { for: 'zt' }, 'Ich möchte üben: '), sel,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn primary', onclick: () => { location.hash = `#/vocabulario/zufall/${sel.value}`; } }, '🔀 Zufällig üben'),
+        h('button', { class: 'btn', onclick: () => { location.hash = `#/vocabulario/juego/zufall-${sel.value}`; } }, '🎲 Memory')));
+  }
   const refreshModes = () => {
     const secs = [...selected].join(',');
     modeBtns.replaceChildren(...Object.entries(MODES).map(([k, m]) => h('a', {
@@ -76,10 +89,11 @@ export function renderMenu(app) {
 
 function pick(mode, secs) {
   const t = dayNum();
-  let pool = VOCAB.filter((v) => secs.includes('todo') || secs.includes(v.sec));
+  let pool = mode === 'zufall' ? zufallOf(secs[0] || 'todo') : VOCAB.filter((v) => secs.includes('todo') || secs.includes(v.sec));
   if (mode === 'schreiben') pool = pool.filter((v) => !v.mc);
   const due = pool.filter((v) => { const c = state.vocab[v.id]; return c && c[0] >= 1 && c[1] <= t; });
   if (mode === 'repaso') return shuffle(due).slice(0, 15);
+  if (mode === 'zufall') return shuffle([...shuffle(due), ...shuffle(pool.filter((v) => !due.includes(v)))]).slice(0, SESSION_LEN);
   const fresh = pool.filter((v) => !state.vocab[v.id]);
   const rest = shuffle(pool.filter((v) => state.vocab[v.id] && !due.includes(v))).sort((a, b) => state.vocab[a.id][0] - state.vocab[b.id][0]);
   return shuffle([...shuffle(due), ...fresh, ...rest].slice(0, SESSION_LEN));
@@ -89,7 +103,8 @@ const answersFor = (v) => v.a || [v.es, ...v.es.split(/\s*,\s*/)];
 
 export function renderSession(app, mode, secsStr) {
   const secs = secsStr.split(',');
-  if (!MODES[mode] && mode !== 'repaso') { location.hash = '#/vocabulario'; return; }
+  if (!MODES[mode] && mode !== 'repaso' && mode !== 'zufall') { location.hash = '#/vocabulario'; return; }
+  if (mode === 'juego') return memory(app, secsStr);
   const items = pick(mode, secs);
   if (!items.length) {
     app.append(h('section', { class: 'panel' }, h('p', {}, 'Hier gibt es gerade nichts zu üben. 🎉'), h('a', { class: 'btn', href: '#/vocabulario' }, 'Zurück')));
@@ -109,7 +124,7 @@ export function renderSession(app, mode, secsStr) {
     if (!queue.length) return summary();
     const { v, retry } = queue.shift();
     // Bei Wiederholung: sichere Wörter (ab Fach 2) tippen, sonst auswählen
-    const m = mode === 'repaso' ? ((state.vocab[v.id]?.[0] ?? 0) >= 2 && !v.mc ? 'schreiben' : 'erkennen') : mode;
+    const m = (mode === 'repaso' || mode === 'zufall') ? ((state.vocab[v.id]?.[0] ?? 0) >= 2 && !v.mc ? 'schreiben' : 'erkennen') : mode;
     const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const body = h('div', { class: 'qbody' });
     const bar = actionBar();
@@ -140,7 +155,8 @@ export function renderSession(app, mode, secsStr) {
     };
 
     if (m === 'erkennen') {
-      const pool = VOCAB.filter((x) => x.sec === v.sec && x.id !== v.id && x.de !== v.de);
+      let pool = VOCAB.filter((x) => x.sec === v.sec && x.id !== v.id && x.de !== v.de);
+      if (pool.length < 3) pool = VOCAB.filter((x) => x.id !== v.id && x.de !== v.de && (x.type === v.type || x.sec === v.sec));
       const opts = shuffle([v.de, ...shuffle(pool).slice(0, 3).map((x) => x.de)]);
       body.append(h('div', { class: 'options' }, opts.map((o) => h('button', {
         class: 'opt', onclick: (e) => {
@@ -171,7 +187,7 @@ export function renderSession(app, mode, secsStr) {
     bar.set(...liftActions(body));
     const makeHead = () => quizHead({
       back: '#/vocabulario', line: 'V',
-      title: mode === 'repaso' ? 'Repaso: fällige Vokabeln' : `${MODES[mode].es}: ${secs.map(secTitle).join(', ')}`,
+      title: mode === 'repaso' ? 'Repaso: fällige Vokabeln' : mode === 'zufall' ? `Repetir: ${TYPES.find((x) => x.id === secs[0])?.label || 'Alles'} (Band 1)` : `${MODES[mode].es}: ${secs.map(secTitle).join(', ')}`,
       counter: retry ? 'Noch einmal' : `Wort ${Math.min(n + (answered ? 0 : 1), total)} von ${total}`,
       results, current: retry || answered ? -1 : n, xp: xpSum,
     });
@@ -232,4 +248,57 @@ function flashcards(app, items) {
       bar.el);
   };
   show();
+}
+
+// Memory: 6 Paare, spanisch ↔ deutsch. Kein Karteikasten, nur ein Bonus-Punkt-Block am Ende.
+function memory(app, secsStr) {
+  const raw = secsStr.startsWith('zufall-') ? zufallOf(secsStr.slice(7)) : VOCAB.filter((v) => secsStr.split(',').includes('todo') || secsStr.split(',').includes(v.sec));
+  const seen = new Set();
+  const words = shuffle(raw.filter((v) => !v.mc && v.es.length <= 22 && v.de.length <= 26 && !seen.has(v.de) && seen.add(v.de))).slice(0, 6);
+  if (words.length < 3) {
+    app.append(h('section', { class: 'panel' }, h('p', {}, 'Dafür gibt es noch nicht genug Wörter.'), h('a', { class: 'btn', href: '#/vocabulario' }, 'Zurück')));
+    return;
+  }
+  enterFocus();
+  const cards = shuffle(words.flatMap((v) => [{ v, side: 'es', t: v.es }, { v, side: 'de', t: v.de }]));
+  let open = [], found = 0, moves = 0, lock = false;
+  const counter = h('span', {}, '');
+  const grid = h('div', { class: 'memgrid' });
+  const upd = () => { counter.textContent = `Züge: ${moves} · Paare: ${found} von ${words.length}`; };
+  const btns = cards.map((c) => {
+    const b = h('button', { class: 'memcard', 'aria-label': 'Karte' }, h('span', {}, '?'));
+    b.addEventListener('click', () => {
+      if (lock || b.classList.contains('up') || b.classList.contains('done')) return;
+      b.classList.add('up'); b.firstChild.textContent = c.t; open.push([b, c]);
+      if (open.length < 2) return;
+      moves++; lock = true;
+      const [[b1, c1], [b2, c2]] = open; open = [];
+      if (c1.v === c2.v && c1.side !== c2.side) {
+        b1.classList.add('done'); b2.classList.add('done'); found++; lock = false; upd();
+        if (found === words.length) finish();
+      } else {
+        upd();
+        setTimeout(() => { [b1, b2].forEach((x) => { x.classList.remove('up'); x.firstChild.textContent = '?'; }); lock = false; }, 1000);
+      }
+    });
+    return b;
+  });
+  grid.append(...btns);
+  const finish = () => {
+    exitFocus();
+    const xp = recordAnswer({ topic: null, correct: true, hint: moves > words.length * 3, review: false });
+    save();
+    app.append(h('section', { class: 'panel' },
+      h('h1', {}, '¡Todos los pares!'),
+      h('p', { class: 'big-num' }, `${moves} Züge`, h('small', {}, ` für ${words.length} Paare (besser geht es mit ${words.length})`)),
+      h('p', {}, `+${xp} XP`),
+      h('ul', { class: 'wordlist' }, words.map((v) => h('li', {}, h('b', {}, v.es), ' – ', v.de))),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn primary', onclick: () => { app.replaceChildren(); memory(app, secsStr); } }, 'Noch eine Runde'),
+        h('a', { class: 'btn', href: '#/vocabulario' }, 'Zur Übersicht'))));
+  };
+  upd();
+  app.append(
+    quizHead({ back: '#/vocabulario', line: 'V', title: 'Jugar: Memory', counter: '', results: [], current: -1 }),
+    h('section', { class: 'panel quiz' }, task('Encuentra los pares.', 'Finde zu jedem spanischen Wort die deutsche Bedeutung.'), h('p', { class: 'muted small' }, counter), grid));
 }

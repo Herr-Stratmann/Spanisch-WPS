@@ -696,3 +696,11 @@ body.typing .write-split textarea.write { height: auto; min-height: 200px; }
 .probe-points .ok { color: var(--ok); }
 .probe-self { list-style: none; margin: 0; padding: 0; }
 .user-text { white-space: pre-wrap; }
+
+/* Memory */
+.memgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+@media (min-width: 640px) { .memgrid { grid-template-columns: repeat(4, 1fr); } }
+.memcard { min-height: 84px; padding: 8px; border-radius: 10px; border: 2px solid var(--rail); background: #fff; font: inherit; font-size: 1rem; color: var(--ink); cursor: pointer; display: grid; place-items: center; text-align: center; }
+.memcard.up { border-color: var(--V, #1F5FBF); background: #eef4fd; }
+.memcard.done { border-color: var(--ok); background: var(--ok-bg); cursor: default; }
+.zufall select { min-height: 44px; font: inherit; margin: 0 8px 8px 0; }

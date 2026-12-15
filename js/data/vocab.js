@@ -127,10 +127,24 @@ const RAW = {
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// Wortart aus der Schreibweise: Verb (-ar/-er/-ir, auch -se), Nomen (Artikel), Adjektiv („, -a“), sonst Wendung.
+export const TYPES = [
+  { id: 'todo', label: 'Alles' }, { id: 'verbo', label: 'Verben' }, { id: 'nombre', label: 'Nomen' },
+  { id: 'adj', label: 'Adjektive' }, { id: 'frase', label: 'Wendungen & Sonstiges' },
+];
+export function wordType(es) {
+  const w = es.replace(/\(.*?\)/g, '').trim();
+  if (/^(el|la|los|las|un|una|unos|unas)\s/i.test(w)) return 'nombre';
+  if (/,\s*-[a-z]+/.test(w) || /^(difícil|increíble|siguiente|fácil|grande)$/i.test(w)) return 'adj';
+  const first = w.split(/\s+/)[0];
+  if (w.split(/\s+/).length <= 4 && /(ar|er|ir|ír|ar\(se\)|arse|erse|irse|írse)$/i.test(first) && !/^[¿¡]/.test(w)) return 'verbo';
+  return 'frase';
+}
+
 export const VOCAB = [];
 for (const [sec, list] of Object.entries(RAW)) {
   for (const [es, de, opt = {}] of list) {
-    VOCAB.push({ id: sec + ':' + slug(es), sec, es, de, a: opt.a || null, mc: !!opt.mc });
+    VOCAB.push({ id: sec + ':' + slug(es), sec, es, de, a: opt.a || null, mc: !!opt.mc, type: opt.t || wordType(es) });
   }
 }
 
