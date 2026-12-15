@@ -72,6 +72,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 20px max(14px, env(safe-
 .board-next ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 18px; flex-wrap: wrap; }
 .board-next a { color: #fff; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
 .board-skip { margin: 14px 0 0; color: #AEB6C8; font-size: .9rem; }
+.board-alt { display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14); color: #fff; text-decoration: none; min-height: 44px; }
+.board-alt b { font-family: var(--sign); color: var(--signal); font-size: 1.15rem; }
+.board-alt small { flex: 1 1 220px; color: #D5DAE3; }
 
 /* Linienbadge */
 .lb { display: inline-grid; place-items: center; flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--lc); color: #fff; font-family: var(--sign); font-weight: 700; font-size: 1rem; line-height: 1; }
