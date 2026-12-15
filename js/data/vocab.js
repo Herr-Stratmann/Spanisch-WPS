@@ -8,8 +8,7 @@
 export const SECTIONS = [
   { id: 'primer', title: 'Primer paso', sub: 'Regionen, Küste, Essen', page: 'S. 192' },
   { id: 'a', title: 'Bloque A', sub: 'Bilbao früher und heute', page: 'S. 192–193' },
-  { id: 'b', title: 'Bloque B', sub: 'Mallorca, Aussicht, Gefühle', page: 'S. 193' },
-  { id: 'b2', title: 'Bloque B, Fortsetzung', sub: 'Erzählen, Jugendsprache, Nachrichten', page: 'S. 194' },
+  { id: 'b', title: 'Bloque B', sub: 'Mallorca, Aussicht, Gefühle, Erzählen', page: 'S. 193–194' },
 ];
 
 const RAW = {
@@ -87,8 +86,6 @@ const RAW = {
     ['chulo, -a', 'toll (ugs.)', { a: ['chulo', 'chula', 'chulo, -a'] }],
     ['el paisaje', 'die Landschaft'],
     ['bañar(se)', 'baden', { a: ['bañar', 'bañarse', 'bañar(se)'] }],
-  ],
-  b2: [
     ['el mar', 'das Meer'],
     ['el tío', 'der Typ (ugs.)'],
     ['exagerado, -a', 'übertrieben', { a: ['exagerado', 'exagerada', 'exagerado, -a'] }],

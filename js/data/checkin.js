@@ -40,8 +40,8 @@ export const CHECKIN_ITEMS = [
   { topic: 'vocab:a', type: 'mc', q: '<i>sin embargo</i> = ?', options: ['trotzdem, dagegen', 'deshalb', 'außerdem', 'früher'], a: 'trotzdem, dagegen' },
   { topic: 'vocab:b', type: 'mc', q: '<i>la llave</i> = ?', options: ['der Schlüssel', 'das Fenster', 'die Aussicht', 'der Flughafen'], a: 'der Schlüssel' },
   { topic: 'vocab:b', type: 'mc', q: '<i>increíble</i> = ?', options: ['unglaublich', 'seltsam', 'schwierig', 'neugierig'], a: 'unglaublich' },
-  { topic: 'vocab:b2', type: 'mc', q: '<i>de pronto</i> = ?', options: ['plötzlich', 'früher', 'während', 'ziemlich'], a: 'plötzlich' },
-  { topic: 'vocab:b2', type: 'mc', q: '<i>darse cuenta de algo</i> = ?', options: ['etwas bemerken', 'etwas vergessen', 'etwas schicken', 'etwas ausziehen'], a: 'etwas bemerken' },
+  { topic: 'vocab:b', type: 'mc', q: '<i>de pronto</i> = ?', options: ['plötzlich', 'früher', 'während', 'ziemlich'], a: 'plötzlich' },
+  { topic: 'vocab:b', type: 'mc', q: '<i>darse cuenta de algo</i> = ?', options: ['etwas bemerken', 'etwas vergessen', 'etwas schicken', 'etwas ausziehen'], a: 'etwas bemerken' },
 ];
 
 // Selbsteinschätzung für Lesen und Schreiben (1 = noch unsicher, 2 = geht so, 3 = sicher)
