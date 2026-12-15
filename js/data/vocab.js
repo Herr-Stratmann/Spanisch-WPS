@@ -5,6 +5,14 @@
 //   optionen.a  = Liste akzeptierter Antworten beim Tippen (sonst automatisch aus "spanisch")
 //   optionen.mc = true → nur Auswahl-Modus (z. B. Wendungen mit "…")
 
+// Aktuell: Band 2, Unidad 1. Die Abschnitte tragen den Namen der Lehrbuchteile.
+export const CURRENT = { band: 'Band 2', unit: 'Unidad 1', title: 'Lugares de vacaciones' };
+
+// Wiederholung: Wortschatz aus Band 1 (Unidad 1–8, je Primer paso, Bloque A, Bloque B).
+// Die Wörter folgen; bis dahin zeigt die Seite nur die Einteilung. Beim Befüllen:
+// Abschnitte als { id: 'b1u1-pp', ... } in SECTIONS aufnehmen (id beginnt mit 'b1') und aus PLAN_BAND1 entfernen.
+export const PLAN_BAND1 = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ unit: n, parts: ['Primer paso', 'Bloque A', 'Bloque B'] }));
+
 export const SECTIONS = [
   { id: 'primer', title: 'Primer paso', sub: 'Regionen, Küste, Essen', page: 'S. 192' },
   { id: 'a', title: 'Bloque A', sub: 'Bilbao früher und heute', page: 'S. 192–193' },

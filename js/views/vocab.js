@@ -1,5 +1,5 @@
 import { state, save, recordAnswer, vocabResult, sectionStats, dayNum, dueCount, topicLevel } from '../store.js';
-import { VOCAB, SECTIONS } from '../data/vocab.js';
+import { VOCAB, SECTIONS, CURRENT, PLAN_BAND1 } from '../data/vocab.js';
 import { fill, h, task, shuffle, checkTyped, levelDots, emptyHint } from '../ui.js';
 import { accentBar } from './checkin.js';
 import { lineBadge } from '../lines.js';
@@ -18,10 +18,10 @@ const SESSION_LEN = 10;
 let selected = null;
 
 export function renderMenu(app) {
-  selected ||= new Set(['vamos']);
+  selected ||= new Set(SECTIONS.filter((x) => !x.id.startsWith('b1')).map((x) => x.id));
   const due = dueCount();
   const modeBtns = h('div', { class: 'modes' });
-  const isU1 = (s) => s.id.startsWith('u1');
+  const isU1 = (s) => s.id.startsWith('b1');
   const secCard = (s) => {
     const st = sectionStats(s.id);
     const cb = h('input', {
@@ -39,11 +39,12 @@ export function renderMenu(app) {
   const u1Secs = SECTIONS.filter(isU1);
   const u1Stats = u1Secs.map((s) => sectionStats(s.id));
   const u1Solid = u1Stats.reduce((n, x) => n + x.solid, 0), u1Total = u1Stats.reduce((n, x) => n + x.total, 0), u1Due = u1Stats.reduce((n, x) => n + (x.due || 0), 0);
+  const planList = h('ul', { class: 'small muted' }, PLAN_BAND1.map((u) => h('li', {}, h('b', {}, `Unidad ${u.unit}`), ': ' + u.parts.join(', '))));
   const u1Box = h('details', { class: 'u1-box', open: u1Secs.some((s) => selected.has(s.id)) || u1Due > 0 || null },
-    h('summary', {}, h('span', { class: 'u1-title' }, 'Wiederholung ', h('span', { class: 'de-sub' }, 'Früherer Wortschatz')),
-      h('small', {}, `${u1Solid} von ${u1Total} sicher${u1Due ? `, ${u1Due} fällig` : ''}`)),
+    h('summary', {}, h('span', { class: 'u1-title' }, 'Wiederholung ', h('span', { class: 'de-sub' }, 'Band 1, früherer Wortschatz')),
+      h('small', {}, u1Total ? `${u1Solid} von ${u1Total} sicher${u1Due ? `, ${u1Due} fällig` : ''}` : 'Wörter folgen')),
     h('p', { class: 'small muted u1-note' }, 'Das ist Wortschatz aus einem früheren Thema. Er gehört nicht zum neuen Stoff, du brauchst ihn aber weiterhin. Öffne diesen Bereich, wenn du ihn wiederholen möchtest. Mit den Fächern fällige Wörter kommen von allein in der Wiederholung vor.'),
-    h('div', { class: 'sections' }, u1Secs.map(secCard)));
+    u1Secs.length ? h('div', { class: 'sections' }, u1Secs.map(secCard)) : h('div', {}, h('p', { class: 'small' }, 'Die Vokabeln aus Band 1 kommen nach und nach. So sind sie eingeteilt:'), planList));
   const refreshModes = () => {
     const secs = [...selected].join(',');
     modeBtns.replaceChildren(...Object.entries(MODES).map(([k, m]) => h('a', {
@@ -55,13 +56,13 @@ export function renderMenu(app) {
   app.append(
     h('section', { class: 'panel' },
       h('h1', {}, lineBadge('V', 'big'), 'Vocabulario ', h('span', { class: 'de-sub' }, 'Vokabeln')),
-      h('p', { class: 'muted' }, 'Der Wortschatz des aktuellen Themas. Dazu Vokabeln aus früheren Themen, die du weiterhin brauchst.'),
+      h('p', { class: 'muted' }, 'Der Wortschatz von Band 2, Unidad 1. Dazu die Wiederholung von Band 1.'),
       due ? h('a', { class: 'btn primary block', href: '#/vocabulario/repaso/todo' }, `🔁 ${due} fällige Vokabel${due === 1 ? '' : 'n'} wiederholen (+5 XP Bonus pro Wort)`) :
         h('p', { class: 'ok-note' }, '✓ Heute ist nichts zur Wiederholung fällig.'),
     ),
     h('section', { class: 'panel' },
       h('h2', {}, '1. Elige las partes. ', h('span', { class: 'de-sub' }, 'Wähle die Teile.')),
-      h('h3', { class: 'unit-head' }, 'Aktuelles Thema ', h('span', { class: 'de-sub' }, 'Der Wortschatz für die Klausur')),
+      h('h3', { class: 'unit-head' }, `${CURRENT.band}, ${CURRENT.unit} `, h('span', { class: 'de-sub' }, CURRENT.title)),
       h('div', { class: 'sections' }, SECTIONS.filter((s) => !isU1(s)).map(secCard)),
       u1Box,
       h('h2', {}, '2. Elige un modo. ', h('span', { class: 'de-sub' }, 'Wähle eine Übungsform.')),

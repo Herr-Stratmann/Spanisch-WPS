@@ -40,7 +40,7 @@ export const EX3 = {
 
   'imp-irr': [
     { p: 1, t: 'mc', q: 'Wie heißt „du warst“ im Imperfecto?', o: ['eras', 'fuiste', 'erabas', 'estabas'] },
-    { p: 1, t: 'mc', q: 'Welche Form ist richtig geschrieben?', o: ['íbamos', 'ibamos', 'ívamos', 'iamos'], e: 'Nur éramos und íbamos haben bei ser und ir einen Akzent.' },
+    { p: 1, t: 'mc', q: 'Wie schreibt man «wir gingen» richtig?', o: ['íbamos', 'ibamos', 'ívamos', 'iamos'], e: 'Nur éramos und íbamos haben bei ser und ir einen Akzent.' },
     { p: 1, t: 'mc', q: 'Welches Verb ist im Imperfecto unregelmäßig?', o: ['ver', 'hablar', 'vivir', 'comer'], e: 'Nur ser, ir und ver.' },
     { p: 1, t: 'match', q: 'Ordne Person und Form von ir zu.', pairs: [['yo', 'iba'], ['tú', 'ibas'], ['nosotros', 'íbamos'], ['vosotros', 'ibais'], ['ellos', 'iban']] },
     { p: 1, t: 'match', q: 'Ordne zu: Von welchem Verb kommt die Form?', pairs: [['era', 'ser'], ['veía', 'ver'], ['éramos', 'ser'], ['veíamos', 'ver'], ['iban', 'ir']] },
@@ -196,7 +196,7 @@ export const EX3 = {
   ],
 
   'lo-adj': [
-    { p: 1, t: 'mc', q: 'Welcher Satz ist richtig?', o: ['Lo bonito del pueblo es la torre.', 'La bonito del pueblo es la torre.', 'Lo bonita del pueblo es la torre.', 'Lo bonitos del pueblo es la torre.'] },
+    { p: 1, t: 'mc', q: 'Welcher Satz mit lo ist richtig?', o: ['Lo bonito del pueblo es la torre.', 'La bonito del pueblo es la torre.', 'Lo bonita del pueblo es la torre.', 'Lo bonitos del pueblo es la torre.'] },
     { p: 1, t: 'mc', q: 'Wie heißt „das Schwierigste“?', o: ['lo más difícil', 'lo difícil más', 'el más difícil', 'lo más difíciles'] },
     { p: 1, t: 'mc', q: 'Wie heißt „das Beste“?', o: ['lo mejor', 'lo más bueno', 'lo buenos', 'el mejor'] },
     { p: 1, t: 'match', q: 'Ordne die Übersetzung zu.', pairs: [['lo importante', 'das Wichtige'], ['lo malo', 'das Schlechte'], ['lo más bonito', 'das Schönste'], ['lo peor', 'das Schlimmste'], ['lo curioso', 'das Merkwürdige']] },
