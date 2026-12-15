@@ -3,7 +3,7 @@
 import { state, topicLevel, sectionStats, needsSave, weekSummary } from '../store.js';
 import { GRAMMAR } from '../data/topics.js';
 import { SECTIONS } from '../data/vocab.js';
-import { TEXTS } from '../data/hoeren.js';
+import { TEXTS } from '../data/lesen.js';
 import { TASKS } from '../data/schreiben.js';
 import { h } from '../ui.js';
 import { buildPlan } from '../jetzt.js';
@@ -14,7 +14,7 @@ function lineSummaries() {
   const pct = (levels) => (levels.length ? Math.round((levels.reduce((a, b) => a + b, 0) / (levels.length * 3)) * 100) : 0);
   const firstOpen = (items) => items.find((x) => x.level < 3) || null;
 
-  const hItems = TEXTS.map((t) => ({ label: t.title, level: topicLevel('hoeren:' + t.id) }));
+  const hItems = TEXTS.map((t) => ({ label: t.title, level: topicLevel('lesen:' + t.id) }));
   const vItems = SECTIONS.map((s) => ({ label: s.title, level: topicLevel('vocab:' + s.id), st: sectionStats(s.id) }));
   const gItems = GRAMMAR.map((g) => ({ label: g.es, level: topicLevel(g.id) }));
   const tItems = TASKS.map((t) => ({ label: t.title, level: topicLevel('schreiben:' + t.id) }));
@@ -22,7 +22,7 @@ function lineSummaries() {
   const sure = (items) => items.filter((x) => x.level >= 2).length;
 
   return [
-    { id: 'H', href: '#/hoeren', pct: pct(hItems.map((x) => x.level)), done: `${sure(hItems)} von ${hItems.length} Hörtexten sicher`, next: firstOpen(hItems) },
+    { id: 'L', href: '#/lesen', pct: pct(hItems.map((x) => x.level)), done: `${sure(hItems)} von ${hItems.length} Lesetexten sicher`, next: firstOpen(hItems) },
     { id: 'V', href: '#/vocabulario', pct: words[1] ? Math.round((words[0] / words[1]) * 100) : 0, done: `${words[0]} von ${words[1]} Wörtern sicher`, next: firstOpen(vItems) },
     { id: 'G', href: '#/gramatica', pct: pct(gItems.map((x) => x.level)), done: `${gItems.filter((x) => x.level === 3).length} von ${gItems.length} Stationen dominado`, next: firstOpen(gItems) },
     { id: 'T', href: '#/schreiben', pct: pct(tItems.map((x) => x.level)), done: `${sure(tItems)} von ${tItems.length} Aufgaben geschafft`, next: firstOpen(tItems) },
@@ -52,7 +52,7 @@ export function render(app) {
       ? h('a', { class: 'board-main', href: '#/jetzt' }, h('span', { class: 'lb big check', 'aria-hidden': 'true' }, '▶'),
           h('span', { class: 'board-name' }, h('b', {}, 'Jetzt üben'), h('small', {}, `Rund 10 Minuten: ${steps.map((x) => x.label).join(', ')}.`)), go)
       : h('div', { class: 'board-main' }, h('span', { class: 'lb big check', 'aria-hidden': 'true' }, '✓'),
-          h('span', { class: 'board-name' }, h('b', {}, '¡Todo al día!'), h('small', {}, 'Heute ist nichts mehr offen. Teste dich mit der Probeklausur oder wiederhole eine Linie.'))),
+          h('span', { class: 'board-name' }, h('b', {}, '¡Todo al día!'), h('small', {}, 'Heute ist nichts mehr offen. Wiederhole eine Linie, wenn du magst.'))),
     !state.checkin ? h('p', { class: 'board-skip' }, 'Neu hier? Der ', h('a', { href: '#/checkin' }, 'Check-in'), ' (rund 10 Minuten) zeigt dir, womit du anfangen solltest.') : null,
   );
   app.append(board);
@@ -77,7 +77,6 @@ export function render(app) {
         h('span', { class: 'line-card-foot' }, h('span', {}, l.done), l.next ? h('b', {}, `${l.next.label} ›`) : h('b', {}, '¡Todo dominado!')));
     })),
     h('p', { class: 'home-links' },
-      h('a', { href: '#/probeklausur' }, 'Probeklausur'),
       h('a', { href: '#/checkin' }, state.checkin ? `Check-in wiederholen (zuletzt ${state.checkin.date.split('-').reverse().join('.')})` : 'Check-in machen'),
       h('a', { href: '#/guardar' }, 'Fortschritt sichern')),
   );
@@ -92,7 +91,7 @@ export function renderNetwork(app) {
       h('p', {}, 'Jede Linie ist ein Bereich der Klausur, jede Station ein Thema. Hake ab, was du schon sicher kannst.'),
       legend()),
     h('div', { class: 'network' },
-      metroLine('H', TEXTS.map((t) => ({ label: t.title, sub: `Thema: ${t.theme}`, level: topicLevel('hoeren:' + t.id), href: `#/hoeren/${t.id}`, can: 'h-' + t.id }))),
+      metroLine('L', TEXTS.map((t) => ({ label: t.title, sub: `Thema: ${t.theme}`, level: topicLevel('lesen:' + t.id), href: `#/lesen/${t.id}`, can: 'l-' + t.id }))),
       metroLine('V', SECTIONS.map((s) => {
         const st = sectionStats(s.id);
         return { label: s.title, sub: `${s.sub}. ${st.solid} von ${st.total} Wörtern sicher.`, level: topicLevel('vocab:' + s.id), href: `#/vocabulario/erkennen/${s.id}`, can: 'vocab-' + s.id };

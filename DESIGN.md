@@ -3,7 +3,7 @@
 Leitidee: **Red de metro.** Die Seite übernimmt die Sprache spanischer Metro-Beschilderung: Die Klausurbereiche sind Linien, die Themen sind Stationen, der Lernstand ist der Füllgrad der Station.
 
 - **Das eine laute Element:** die Anzeigetafel „Próxima parada“ auf der Startseite (dunkles Schild, große Schmalschrift, Linienbadge). Alles andere bleibt ruhig.
-- **Linien** (Farbe trägt Bedeutung, nicht Dekoration): H Hörverstehen `#C8236A`, V Vocabulario `#1F5FBF`, G Gramática `#C46200`, T Textproducción `#14905A`.
+- **Linien** (Farbe trägt Bedeutung, nicht Dekoration): L Leseverstehen `#C8236A`, V Vocabulario `#1F5FBF`, G Gramática `#C46200`, T Textproducción `#14905A`.
 - **Text in Linienfarbe** nutzt dunklere Töne, damit kleine Schrift mind. 4,5 : 1 Kontrast hat: `--G-ink #A65300`, `--T-ink #0E6B42`; Erfolgsfarbe `--ok #0E6B42`. Die hellen Linienfarben bleiben für Linien, Punkte, Balken und Badges.
 - **Grundfarben:** Bahnsteig `#F4F6F9`, Fläche `#FFFFFF`, Tinte/Schild `#16213E`, gedämpft `#5B6478`, Schiene `#D5DAE3`, Signalgelb `#FFC72C` (nur XP, Racha, Tagesziel).
 - **Ziffern:** Im Fließtext kommen 0–9 aus Barlow (Schrift `Ziffern`, `unicode-range`), weil die Null von Atkinson einen Schrägstrich hat und mit 9/θ verwechselt wurde.
@@ -20,7 +20,7 @@ Leitidee: **Red de metro.** Die Seite übernimmt die Sprache spanischer Metro-Be
 
 ## Navigation
 
-- Leiste unten mit sechs Zielen: Inicio, Hören, Vokabeln, Grammatik, Schreiben, Progreso. Jede Linie hat ihr Badge als Symbol. Guardar ist über Progreso und die Startseite erreichbar und markiert in der Leiste „Progreso“.
+- Leiste unten mit sechs Zielen: Inicio, Lesen, Vokabeln, Grammatik, Schreiben, Progreso. Jede Linie hat ihr Badge als Symbol. Guardar ist über Progreso und die Startseite erreichbar und markiert in der Leiste „Progreso“.
 
 ## Touch und iPad (verbindlich)
 
@@ -32,7 +32,7 @@ Leitidee: **Red de metro.** Die Seite übernimmt die Sprache spanischer Metro-Be
 
 ## Übungsrunden: Fokus-Modus (seit Branch `design/uebungen-fokus`)
 
-Gemeinsamer Rahmen in `js/quiz.js`, genutzt von Grammatik-Übungen, Vokabeln (auch Karteikarten), Hören und Check-in.
+Gemeinsamer Rahmen in `js/quiz.js`, genutzt von Grammatik-Übungen, Vokabeln (auch Karteikarten), Lesen und Check-in.
 
 - Während einer Runde sind Kopfzeile und Leiste unten ausgeblendet (`body.focus`). Oben steht ein eigener Kopf: ✕ (zurück zur Übersicht), Titel mit Linien-Badge, Zähler, XP der Runde und ein **Fortschritt aus Einzelschritten** (grün richtig, gelb fast, rot falsch, dunkel aktuell).
 - **Aktionsleiste unten rechts** an immer derselben Stelle: vorher „Prüfen“ (+ „Weiß ich nicht“), danach „Weiter“ bzw. „Zum Ergebnis“. Der Hauptknopf steht immer ganz rechts.
@@ -41,12 +41,11 @@ Gemeinsamer Rahmen in `js/quiz.js`, genutzt von Grammatik-Übungen, Vokabeln (au
 
 ## Arbeitsanweisungen
 
-- Jede Anweisung (`task()` in `ui.js`) ist ein deutlicher Kasten mit Stift-Symbol: spanisch fett (1,1 rem), deutsch darunter in Tintenfarbe, nicht grau. Hinweise zum Format (`p.how`, Stufen-Tipps beim Hören, Platzhalter „Tippe die Wörter …“) ebenfalls in Tintenfarbe.
+- Jede Anweisung (`task()` in `ui.js`) ist ein deutlicher Kasten mit Stift-Symbol: spanisch fett (1,1 rem), deutsch darunter in Tintenfarbe, nicht grau. Hinweise zum Format (`p.how`, Stufen-Tipps beim Lesen, Platzhalter „Tippe die Wörter …“) ebenfalls in Tintenfarbe.
 - Schreibaufgaben: Situation im Anweisungskasten, Pflichtpunkte als nummerierte Liste „Das muss in deinem Text vorkommen“, Mindestwortzahl als grüne Markierung, Ablauf in zwei nummerierten Schritten.
 
 ## Erinnerung an „Guardar“
 
 - Auf der Startseite erscheint ein gelber Hinweis, sobald es etwas zu verlieren gibt (ab 50 XP) und noch nie gesichert wurde, seit dem letzten Sichern 150 XP dazukamen oder es 7 Tage her ist. Gesichert gilt, sobald Link, Code oder Datei erzeugt wurde (`state.saved`).
 
-- Hören: Links in der Aktionsleiste steht immer „Nochmal hören“, damit niemand für den Player nach oben scrollen muss.
 - Leere Antwort abgeschickt: Feld wackelt, Platzhalter sagt, was zu tun ist (`emptyHint`). Hinweise wie „Beantworte erst alle Fragen“ verschwinden, sobald sie erledigt sind.

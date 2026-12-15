@@ -2,6 +2,7 @@
 // als Link, Code oder Datei mitgenommen werden. Es werden keine Daten an einen Server geschickt.
 import { VOCAB } from './data/vocab.js';
 import { GRAMMAR } from './data/topics.js';
+import { TEXTS } from './data/lesen.js';
 
 const KEY = 'wps-espanol-v1';
 export const DAILY_GOAL = 100;      // XP pro Tag für „Meta del día“
@@ -24,12 +25,12 @@ function fresh() {
     topics: {},    // themaId → { d: { 'JJJJ-MM-TT': [richtig, gesamt] } }
     can: {},       // Checklisten-Häkchen (Selbsteinschätzung)
     badges: {},    // abzeichenId → Datum
-    checkin: null, // { date, scores: {thema: [r, n]}, self: {hoeren, schreiben} }
+    checkin: null, // { date, scores: {thema: [r, n]}, self: {lesen, schreiben} }
     pasos: {},     // themaId → { paso: beste Quote in % }
     writing: {},   // aufgabeId → { text, days: ['JJJJ-MM-TT', …] }
     stats: { answers: 0, correct: 0, reviews: 0, fixed: 0 },
     last: null,    // zuletzt besuchte Seite
-    xpKeys: null,  // { day, keys: [..] } – Aufgaben, für die heute schon XP vergeben wurden (nur Hören)
+    xpKeys: null,  // { day, keys: [..] } – Aufgaben, für die heute schon XP vergeben wurden (nur Lesen)
     saved: null,   // { day: 'JJJJ-MM-TT', xp } – wann zuletzt Link/Code/Datei erzeugt wurde
     errors: {},    // „Mis errores“: schlüssel → { topic, it (Aufgabe), b (geschaffte Wiederholungen), due (Tagnummer), n (Fehlversuche) }
     hist: {},      // Fortschrittsmeldung: 'JJJJ-MM-TT' → { w: Wörter neu sicher (netto), f: Fehler überwunden }, nur die letzten 30 Tage
@@ -289,7 +290,7 @@ export const BADGES = [
   { id: 'errores5', icon: '🩹', es: 'Aprendo de mis errores', de: '5 Fehler überwunden (3 Wiederholungen an verschiedenen Tagen richtig)' },
   { id: 'errores20', icon: '🛡️', es: 'Cazador de errores', de: '20 Fehler überwunden' },
   { id: 'escritor', icon: '✍️', es: 'Pluma de oro', de: 'Drei Schreibaufgaben abgeschlossen' },
-  { id: 'oyente', icon: '🎧', es: 'Buen oído', de: 'Alle Hörtexte bearbeitet' },
+  { id: 'oyente', icon: '📖', es: 'Buen lector', de: 'Alle Lesetexte bearbeitet' },
   { id: 'dominado1', icon: '⭐', es: 'Primer tema dominado', de: 'Ein Grammatikthema an zwei Tagen sicher' },
   { id: 'dominado6', icon: '🌟', es: 'Seis temas', de: 'Sechs Grammatikthemen dominado' },
   { id: 'dominado-todo', icon: '🏆', es: '¡Todo dominado!', de: 'Alle Grammatikthemen dominado' },
@@ -316,7 +317,7 @@ export function checkBadges() {
   if (solid >= 50) award('palabras50');
   if (solid >= 150) award('palabras150');
   if (Object.values(state.writing).filter((w) => w.days?.length).length >= 3) award('escritor');
-  if (['polideportivo', 'valencia', 'fotos', 'bar', 'encuesta'].every((t) => state.topics['hoeren:' + t])) award('oyente');
+  if (TEXTS.length && TEXTS.every((t) => state.topics['lesen:' + t.id])) award('oyente');
   const dom = GRAMMAR.filter((g) => topicLevel(g.id) === 3).length;
   if (dom >= 1) award('dominado1');
   if (dom >= 6) award('dominado6');

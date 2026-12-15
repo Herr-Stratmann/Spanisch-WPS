@@ -3,7 +3,7 @@ import { h } from './ui.js';
 import { state, save } from './store.js';
 
 export const LINES = {
-  H: { color: '#C8236A', es: 'Comprensión auditiva', de: 'Hörverstehen' },
+  L: { color: '#C8236A', es: 'Comprensión lectora', de: 'Leseverstehen' },
   V: { color: '#1F5FBF', es: 'Vocabulario', de: 'Wortschatz' },
   G: { color: '#C46200', es: 'Gramática', de: 'Grammatik' },
   T: { color: '#14905A', es: 'Producción de textos', de: 'Textproduktion' },

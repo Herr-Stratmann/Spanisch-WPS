@@ -1,7 +1,0 @@
-{
-  "info": "Platzhalter-Manifest. Hier Sprecherspuren (ElevenLabs o. ä.) für die Hörtexte der WPS-Kurse eintragen. tools/build_audio.py schneidet und setzt die Spuren zusammen.",
-  "flow_id": "",
-  "voices": {},
-  "tracks": {},
-  "order": {}
-}

@@ -8,10 +8,9 @@ import * as areas from './views/areas.js';
 import * as progress from './views/progress.js';
 import * as saveView from './views/save.js';
 import * as practice from './views/practice.js';
-import * as hoeren from './views/hoeren.js';
+import * as lesen from './views/lesen.js';
 import * as schreiben from './views/schreiben.js';
 import * as errores from './views/errores.js';
-import * as probe from './views/probe.js';
 import * as jetzt from './jetzt.js';
 
 const ROUTES = [
@@ -25,13 +24,12 @@ const ROUTES = [
   [/^ejercicios\/([\w-]+)(?:\/(\w+))?$/, practice.renderPractice],
   [/^errores$/, errores.render],
   [/^wortschatz-grammatik$/, areas.renderWG],
-  [/^hoeren$/, hoeren.renderList],
-  [/^hoeren\/([\w-]+)$/, hoeren.renderText],
+  [/^lesen$/, lesen.renderList],
+  [/^lesen\/([\w-]+)$/, lesen.renderText],
   [/^schreiben$/, schreiben.renderList],
   [/^schreiben\/([\w-]+)$/, schreiben.renderTask],
   [/^progreso$/, progress.render],
   [/^jetzt$/, () => jetzt.start()],
-  [/^probeklausur$/, probe.render],
   [/^guardar$/, saveView.render],
   [/^laden\/(.+)$/, saveView.renderLoad],
 ];
@@ -54,8 +52,8 @@ function updateHeader() {
 function setActiveNav(path) {
   const top = path.split('/')[0];
   const map = {
-    '': 'inicio', red: 'inicio', checkin: 'inicio', jetzt: 'inicio', probeklausur: 'inicio',
-    hoeren: 'hoeren', vocabulario: 'vocabulario', gramatica: 'gramatica', ejercicios: 'gramatica', errores: 'gramatica', 'wortschatz-grammatik': 'gramatica',
+    '': 'inicio', red: 'inicio', checkin: 'inicio', jetzt: 'inicio',
+    lesen: 'lesen', vocabulario: 'vocabulario', gramatica: 'gramatica', ejercicios: 'gramatica', errores: 'gramatica', 'wortschatz-grammatik': 'gramatica',
     schreiben: 'schreiben', progreso: 'progreso', guardar: 'progreso', laden: 'progreso',
   };
   document.querySelectorAll('.nav a').forEach((a) => {

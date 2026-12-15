@@ -2,7 +2,7 @@
 import { state, topicLevel, dueCount } from './store.js';
 import { GRAMMAR } from './data/topics.js';
 import { SECTIONS } from './data/vocab.js';
-import { TEXTS } from './data/hoeren.js';
+import { TEXTS } from './data/lesen.js';
 import { TASKS } from './data/schreiben.js';
 import { errorCounts } from './errors.js';
 
@@ -37,8 +37,8 @@ export function recommendations(max = 4) {
     if (sc && sc[0] < sc[1]) { prio += sc[1] >= 2 ? 15 : 5; why = sc[1] >= 2 ? `Im Check-in ${sc[1] - sc[0]} von ${sc[1]} Wörtern falsch.` : 'Im Check-in eine Frage falsch (nur ein Hinweis).'; }
     out.push({ prio, icon: '📚', label: `Vokabeln ${s.title}`, sub: s.sub, why, href: `#/vocabulario/erkennen/${s.id}` });
   }
-  const nextText = TEXTS.find((t) => topicLevel('hoeren:' + t.id) < 2);
-  if (nextText) out.push({ prio: 6 + (ci?.self ? (3 - ci.self.hoeren) * 10 : 0), icon: '🎧', label: nextText.title, sub: 'Hörverstehen', why: 'Ein Hörtext, den du noch nicht sicher verstanden hast.', href: `#/hoeren/${nextText.id}` });
+  const nextText = TEXTS.find((t) => topicLevel('lesen:' + t.id) < 2);
+  if (nextText) out.push({ prio: 6 + (ci?.self ? (3 - ci.self.lesen) * 10 : 0), icon: '📖', label: nextText.title, sub: 'Leseverstehen', why: 'Ein Lesetext, den du noch nicht sicher verstanden hast.', href: `#/lesen/${nextText.id}` });
   const nextTask = TASKS.find((t) => topicLevel('schreiben:' + t.id) < 2);
   if (nextTask) out.push({ prio: 5 + (ci?.self ? (3 - ci.self.schreiben) * 10 : 0), icon: '✍️', label: nextTask.title, sub: 'Textproduktion', why: 'Eine Schreibaufgabe, die du noch nicht abgeschlossen hast.', href: `#/schreiben/${nextTask.id}` });
   if (ci?.self) {

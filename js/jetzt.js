@@ -22,7 +22,7 @@ export function buildPlan() {
   for (const pick of [(r) => r.href.startsWith('#/vocabulario/erkennen/'), (r) => !steps.some((s) => s.href === r.href) && !/^#\/(vocabulario\/repaso|errores|gramatica)/.test(r.href)]) {
     if (steps.length >= 2) break;
     const r = recos.find(pick);
-    if (r) steps.push({ href: r.href, line: r.icon === '📚' ? 'V' : r.icon === '🎧' ? 'H' : 'T', label: r.icon === '📚' ? '10 neue Vokabeln' : r.label });
+    if (r) steps.push({ href: r.href, line: r.icon === '📚' ? 'V' : r.icon === '📖' ? 'L' : 'T', label: r.icon === '📚' ? '10 neue Vokabeln' : r.label });
   }
   return steps.slice(0, 3);
 }

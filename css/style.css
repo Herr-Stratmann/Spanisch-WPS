@@ -20,7 +20,7 @@
   --muted: #5B6478;
   --rail: #D5DAE3;
   --signal: #FFC72C;
-  --H: #C8236A; --V: #1F5FBF; --G: #C46200; --T: #14905A;
+  --L: #C8236A; --V: #1F5FBF; --G: #C46200; --T: #14905A;
   /* Text in Linienfarbe: dunklere Töne für mind. 4,5:1 auf Weiß und Bahnsteig */
   --G-ink: #A65300; --T-ink: #0E6B42;
   --ok: #0E6B42; --ok-bg: #E8F6EE;
@@ -61,7 +61,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 20px max(14px, env(safe-
 
 /* Anzeigetafel – das eine laute Element */
 .board { background: var(--ink); color: #fff; border-radius: 6px; padding: 18px 20px 20px; margin: 0 0 18px; position: relative; overflow: hidden; }
-.board::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--H) 0 25%, var(--V) 25% 50%, var(--G) 50% 75%, var(--T) 75%); }
+.board::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--L) 0 25%, var(--V) 25% 50%, var(--G) 50% 75%, var(--T) 75%); }
 .board-top { display: flex; justify-content: space-between; margin: 0 0 10px; font-family: var(--sign); font-size: 1.05rem; color: var(--signal); }
 .board-de { color: #AEB6C8; font-family: var(--text); font-size: .85rem; }
 .board-main { display: flex; align-items: center; gap: 16px; text-decoration: none; color: #fff; }
@@ -270,16 +270,22 @@ textarea { width: 100%; font: inherit; padding: 10px; border-radius: 8px; border
 .mix-strip .due-go { color: var(--G-ink); }
 .tag { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 10px; border-radius: 999px; border: 1.5px solid var(--G); color: var(--G); text-decoration: none; font-weight: 700; font-size: .85rem; }
 
-/* Hören */
+/* Lesen */
+.srcbox { margin-top: 14px; } .srcbox summary { cursor: pointer; color: var(--V); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.readtext { margin: 8px 0 12px; max-width: 72ch; }
+.readtext .rl { display: grid; grid-template-columns: 2.4ch 1fr; gap: 0 12px; margin: 0 0 6px; line-height: 1.55; }
+.readtext .rl-no { color: var(--muted); font-family: var(--sign); font-size: .95rem; text-align: right; padding-top: 2px; }
+.readtext .rl-t b { color: var(--ink); }
+
 .player { margin: 4px 0 8px; }
 .player .row { align-items: center; margin-top: 4px; }
 .btn.play { min-width: 130px; }
-.btn.play.playing { background: var(--H); border-color: var(--H); color: #fff; }
+.btn.play.playing { background: var(--L); border-color: var(--L); color: #fff; }
 .play-status { color: var(--muted); font-size: .9rem; }
-.panel.listen { border-left: 8px solid var(--H); }
+.panel.listen { border-left: 8px solid var(--L); }
 .notes { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 8px 0 0; }
 .notes dt { font-weight: 700; } .notes dd { margin: 0; color: var(--muted); }
-.stage-no { margin: 0; font-family: var(--sign); color: var(--H); font-size: 1.05rem; }
+.stage-no { margin: 0; font-family: var(--sign); color: var(--L); font-size: 1.05rem; }
 .hq { padding: 12px 0; border-top: 1px solid var(--rail); }
 .hq-q { font-weight: 700; margin: 0 0 8px; }
 .hq .answer { max-width: 240px; }
@@ -485,7 +491,7 @@ body.focus main { padding-top: 0; }
 .actionbar-lead:empty { display: none; }
 .actionbar-in { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
 .listen-mini { gap: 8px; }
-.listen-mini.playing { background: var(--H); border-color: var(--H); color: #fff; }
+.listen-mini.playing { background: var(--L); border-color: var(--L); color: #fff; }
 .actionbar .btn { min-height: 56px; padding: 8px 22px; }
 .actionbar .btn.primary { order: 2; min-width: 200px; font-size: 1.1rem; }
 /* offene Bildschirmtastatur: Aktionsleiste fließt unter den Inhalt statt über der Tastatur zu hängen */

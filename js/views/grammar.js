@@ -16,7 +16,7 @@ export function renderList(app) {
   app.append(
     h('header', { class: 'page-head' },
       h('h1', {}, lineBadge('G', 'big'), 'Gramática'),
-      h('p', {}, 'Dreizehn Stationen. Jede hat eine kurze Erklärung und Übungen.'),
+      h('p', {}, `${GRAMMAR.length} Stationen. Jede hat eine kurze Erklärung und Übungen.`),
       legend()),
     errorStrip(),
     h('a', { class: 'mix-strip', href: '#/ejercicios/mezcla' }, h('b', {}, 'Mezcla'), h('span', {}, 'Gemischte Wiederholung: zehn Aufgaben aus verschiedenen Stationen'), h('span', { class: 'due-go' }, 'Starten')),

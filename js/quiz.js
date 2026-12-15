@@ -1,7 +1,7 @@
 // Gemeinsamer Rahmen für Übungsrunden („Fokus-Modus“, siehe DESIGN.md):
 //  - Leiste unten ausgeblendet, oben ein Kopf mit ✕, Titel, Zähler und Schritt-Fortschritt
 //  - eine feste Aktionsleiste unten rechts (Prüfen / Weiß ich nicht / Weiter) an immer derselben Stelle
-// Genutzt von Grammatik-Übungen (practice.js), Vokabeln (vocab.js), Hören (hoeren.js) und Check-in (checkin.js).
+// Genutzt von Grammatik-Übungen (practice.js), Vokabeln (vocab.js), Lesen (lesen.js) und Check-in (checkin.js).
 import { h, fill } from './ui.js';
 import { lineBadge } from './lines.js';
 
@@ -13,7 +13,7 @@ export const exitFocus = () => document.body.classList.remove('focus');
  * @param {object} o
  * @param {string} o.back      Ziel des ✕
  * @param {string} o.backLabel Bildschirmleser-Text für das ✕, z. B. „Übung beenden“
- * @param {string} o.line      Linien-Kürzel H/V/G/T (Badge vor dem Titel)
+ * @param {string} o.line      Linien-Kürzel L/V/G/T (Badge vor dem Titel)
  * @param {string} o.title     z. B. „Los adjetivos · Paso 2 Practicar“
  * @param {string} o.counter   z. B. „Aufgabe 4 von 8“ oder „Noch einmal“
  * @param {Array<'ok'|'hint'|'bad'|'peek'|null>} o.results  Ergebnis je Schritt (erster Versuch), null = offen

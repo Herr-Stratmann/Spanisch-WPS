@@ -1,7 +1,7 @@
 import { state, BADGES, topicLevel, xpToday, DAILY_GOAL, currentStreak, dayStr, dayNum, sectionStats, LEVELS } from '../store.js';
 import { GRAMMAR } from '../data/topics.js';
 import { SECTIONS } from '../data/vocab.js';
-import { TEXTS } from '../data/hoeren.js';
+import { TEXTS } from '../data/lesen.js';
 import { TASKS } from '../data/schreiben.js';
 import { h, ring } from '../ui.js';
 import { metroLine, legend } from '../lines.js';
@@ -48,7 +48,7 @@ export function render(app) {
     ),
     h('header', { class: 'page-head' }, h('h2', {}, 'Mi red'), h('p', {}, 'Wie weit du auf jeder Linie bist.'), legend()),
     h('div', { class: 'network' },
-      metroLine('H', TEXTS.map((t) => ({ label: t.title, level: topicLevel('hoeren:' + t.id), href: `#/hoeren/${t.id}` }))),
+      metroLine('L', TEXTS.map((t) => ({ label: t.title, level: topicLevel('lesen:' + t.id), href: `#/lesen/${t.id}` }))),
       metroLine('V', SECTIONS.map((x) => { const st = sectionStats(x.id); return { label: x.title, sub: `${st.solid} von ${st.total} Wörtern sicher`, level: topicLevel('vocab:' + x.id), href: '#/vocabulario' }; })),
       metroLine('G', GRAMMAR.map((g) => ({ label: g.es, level: topicLevel(g.id), href: `#/gramatica/${g.id}` }))),
       metroLine('T', TASKS.map((t) => ({ label: t.title, level: topicLevel('schreiben:' + t.id), href: `#/schreiben/${t.id}` })))),

@@ -1,8 +1,8 @@
 import { topicLevel, sectionStats } from '../store.js';
-import { GRAMMAR, HOEREN_CAN, SCHREIBEN_CAN } from '../data/topics.js';
+import { GRAMMAR } from '../data/topics.js';
 import { SECTIONS } from '../data/vocab.js';
 import { h } from '../ui.js';
-import { metroLine, lineBadge, legend, LINES } from '../lines.js';
+import { metroLine, legend } from '../lines.js';
 
 export function renderWG(app) {
   app.append(
@@ -18,22 +18,3 @@ export function renderWG(app) {
     h('p', { class: 'center' }, h('a', { class: 'btn', href: '#/vocabulario' }, 'Alle Übungsformen für Vokabeln')),
   );
 }
-
-function soon(app, id, cans, text) {
-  const L = LINES[id];
-  app.append(
-    h('header', { class: 'page-head' }, h('h1', {}, lineBadge(id, 'big'), L.es), h('p', {}, L.de)),
-    h('section', { class: 'panel' },
-      h('h2', {}, 'Du kannst …'),
-      h('ul', {}, cans.map((c) => h('li', {}, c.text)))),
-    h('section', { class: 'panel soon' },
-      h('h2', {}, 'Próximamente ', h('span', { class: 'de-sub' }, 'Kommt bald')),
-      h('p', {}, text)),
-  );
-}
-
-export const renderHoeren = (app) => soon(app, 'H', HOEREN_CAN,
-  'Hier kommen kurze Hörtexte (Sprachnachrichten, Ansagen, Gespräche) mit Aufgaben in drei Stufen: erst das Thema erfassen, dann gezielt Informationen und Details heraushören. Jeder Text lässt sich langsam und in normalem Tempo abspielen.');
-
-export const renderSchreiben = (app) => soon(app, 'T', SCHREIBEN_CAN,
-  'Hier kommen kleine Schreibaufgaben zu je einem Thema, mit Redemittel-Kasten und Checkliste zum Selbst-Überprüfen.');

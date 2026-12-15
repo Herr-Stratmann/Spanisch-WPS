@@ -15,6 +15,14 @@ import { EX2 } from './data/exercises2.js';
 // ---------- Verbformen ----------
 // aus den Konjugationstabellen der Übungen, ergänzt um häufige Verben des Kurses
 const TABLES = {
+  estar: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'],
+  tener: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'],
+  hacer: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'],
+  ir: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'],
+  poder: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'],
+  querer: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'],
+  preferir: ['prefiero', 'prefieres', 'prefiere', 'preferimos', 'preferís', 'prefieren'],
+  venir: ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen'],
   ser: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
   vivir: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'],
   hablar: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'],
@@ -48,7 +56,7 @@ const TABLES = {
   pedir: ['pido', 'pides', 'pide', 'pedimos', 'pedís', 'piden'],
   creer: ['creo', 'crees', 'cree', 'creemos', 'creéis', 'creen'],
 };
-for (const list of Object.values(EX)) for (const it of list) if (it.t === 'tab' && it.a?.length === 6) TABLES[it.verb] = it.a;
+for (const list of Object.values(EX)) for (const it of list) if (it.t === 'tab' && it.a?.length === 6 && !TABLES[it.verb] && !it.a.some((f) => /\s/.test(f))) TABLES[it.verb] = it.a;
 // Weitere regelmäßige Verben, damit „Nosotros quedo …“ auffällt.
 // Verben, deren Formen auch Nomen sind (charla, forma, uso, repaso, recibo, mando), bleiben bewusst draußen.
 const ENDINGS = { ar: ['o', 'as', 'a', 'amos', 'áis', 'an'], er: ['o', 'es', 'e', 'emos', 'éis', 'en'], ir: ['o', 'es', 'e', 'imos', 'ís', 'en'] };
@@ -360,40 +368,63 @@ export function checkPersons(text, opt = {}) {
 
 // Zusätzliche Regeln je Station (Muster wie bei need; \\b = Wortgrenze mit Akzenten, wenn needRe benutzt wird)
 export const TOPIC_RULES = {
-  numeros: [
-    ['\\bveinte y \\p{L}+', '21–29 schreibt man in einem Wort: veintiuno, veintidós …'],
-    ['\\bdiez y \\p{L}+', '16–19 schreibt man in einem Wort: dieciséis, diecisiete …'],
-    ['\\bdieci \\p{L}+', 'dieciséis, diecisiete … schreibt man zusammen.'],
-    ['\\bveinti \\p{L}+', 'veintiuno, veintidós … schreibt man zusammen.'],
-    ['\\bciento (?!y\\b)(?!(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci|veint|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa))\\p{L}+', 'Genau 100 vor einem Nomen heißt cien.'],
-    ['\\b(cincocientos|cinco cientos)\\b', '500 heißt quinientos.'],
-    ['\\b(sietecientos|siete cientos)\\b', '700 heißt setecientos.'],
-    ['\\b(nuevecientos|nueve cientos)\\b', '900 heißt novecientos.'],
-    ['\\bun mil\\b', '1000 heißt mil (ohne un).'],
-    ['\\b(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\\b', 'Ab 31 mit y und getrennt: treinta y uno.'],
+  'imp-reg': [
+    ['\\b(?:com|viv|le|volv|ten|sab|quer|sal|hac|beb|escrib|decid|recib)(?:aba|abas|aban|ábamos|abais)\\b', 'Verben auf -er/-ir haben im Imperfecto -ía, -ías … (nicht -aba).'],
+    ['\\b\\p{L}+(?:abamos)\\b', 'Bei -ar steht in der 1. Person Plural ein Akzent: -ábamos.'],
+    ['\\b(?:vivia|vivias|vivian|comia|comias|comian|volvia|volvias|volvian|tenia|tenias|tenian|sabia|sabias|sabian|queria|querias|querian|salia|salias|salian|hacia|hacias|hacian|leia|leias|leian)\\b', 'Bei -er/-ir-Verben hat das Imperfecto einen Akzent auf dem í: vivía, comía, volvía …'],
+    ['\\b\\p{L}+(?:iamos|iais)\\b', 'Imperfecto bei -er/-ir: -íamos, -íais (mit Akzent auf dem í).'],
   ],
-  'c-qu': [
-    ['\\b\\p{L}*q(?=u?[aoáó])\\p{L}*', 'Vor a, o, u schreibt man c (casa, cosa, cuatro), qu nur vor e und i.'],
-    ['\\b(?!kil|kios|kar|kay)\\p{L}*k\\p{L}*', 'Im Spanischen schreibt man meist c oder qu statt k.'],
-    ['\\b(ceso|parce|ciero|cieres|ciere|cieren|cerer|pecueño|pecueña|tranquillo|escina)\\b', 'Den k-Laut vor e und i schreibt man qu (queso, parque, quiero, esquina).'],
+  'imp-irr': [
+    ['\\b(?:eramos|ibamos)\\b', 'éramos und íbamos haben einen Akzent.'],
+    ['\\b(?:vía|vías|vían|veiamos|veiais|veia|veias|veian)\\b', 'Das Imperfecto von ver heißt veía, veías, veía, veíamos, veíais, veían.'],
+    ['\\b(?:erabamos|erábamos|erabais|eraba|erabas|eraban|ibaba|ibabas|ibaban|ibábamos)\\b', 'Unregelmäßig sind nur ser (era, éramos …) und ir (iba, íbamos …).'],
+  ],
+  'imp-uso': [
+    ['\\b(?:antes|en aquel tiempo|siempre|normalmente|todos los días|todos los (?:sábados|domingos|veranos|fines de semana))\\s+(?:fui|fue|fuimos|fueron|hice|hizo|hicimos|estuve|estuvo|estuvimos|vi|vio|vimos)\\b', 'Nach Signalwörtern wie antes oder siempre steht das Imperfecto (era, iba, hacía …), nicht das Indefinido.'],
+    ['\\b(?:eramos|ibamos)\\b', 'éramos und íbamos haben einen Akzent.'],
+  ],
+  'imp-refl': [
+    ['\\byo\\s+(?:te|se|nos|os)\\s+\\p{L}+(?:aba|abas|aban|ía|ías|ían)\\b', 'Zu yo gehört das Pronomen me: yo me levantaba.'],
+    ['\\btú\\s+(?:me|se|nos|os)\\s+\\p{L}+(?:aba|abas|aban|ía|ías|ían)\\b', 'Zu tú gehört das Pronomen te: tú te lavabas.'],
+    ['\\bnosotros\\s+(?:me|te|se|os)\\s+\\p{L}+', 'Zu nosotros gehört das Pronomen nos: nosotros nos lavábamos.'],
+    ['\\bvosotros\\s+(?:me|te|se|nos)\\s+\\p{L}+', 'Zu vosotros gehört das Pronomen os: vosotros os bañabais.'],
+    ['\\bnos\\s+\\p{L}+(?:aba|abas|aban|ía|ías|ían)\\b', 'Nach nos steht die 1. Person Plural: -ábamos, -íamos.'],
+    ['\\b\\p{L}+(?:abamos)\\b', 'Bei -ar steht in der 1. Person Plural ein Akzent: -ábamos.'],
+  ],
+  indef: [
+    ['\\b(?:fuí|fué|vió|dió|hizó|dijó)\\b', 'fui, fue, vio, dio, hizo, dijo haben keinen Akzent.'],
+    ['\\b(?:estuvemos|tuvemos|hicemos|dijemos|pudemos)\\b', 'Richtige Formen: estuvimos, tuvimos, hicimos, dijimos, pudimos.'],
+    ['\\b(?:dijieron|dijiste?mos|dijeran)\\b', 'decir: dijeron (3. Person Plural).'],
+    ['\\b(?:hací|hacé|hacio|hicí)\\b', 'hacer: hice, hiciste, hizo, hicimos, hicisteis, hicieron.'],
+    ['\\b(?:estuví|estube|estubo|tuví|tube|tubo|pudí|pudó)\\b', 'estuve, tuve, pude (mit u, nicht mit Akzent).'],
+    ['\\b(?:ayer|anoche|el (?:sábado|domingo|lunes|martes|miércoles|jueves|viernes) pasado|el verano pasado|aquel día)\\s+(?:\\p{L}+\\s+)?(?:iba|íbamos|ibamos|estaba|estábamos|hacía|veía|veíamos)\\b', 'Ein einzelnes Ereignis (ayer, aquel día …) steht im Indefinido: fui, fuimos, estuve, hice, vi …'],
+  ],
+  'imp-indef': [
+    ['\\bde (?:repente|pronto)\\s+(?:era|eran|estaba|estaban|hacía|iba|iban|veía)\\b', 'Nach de repente / de pronto kommt ein neues Ereignis: Indefinido (sonó, llegó, empezó …).'],
+    ['\\bmientras\\s+(?:\\p{L}+\\s+)?(?:fui|fuimos|hice|hicimos|estuve|estuvimos|vi|vimos|llegó|llegué)\\b', 'Nach mientras steht meist das Imperfecto: was gleichzeitig lief.'],
+  ],
+  todo: [
+    ['\\btod[oa]s?\\s+(?:día|días|noche|noches|tarde|tardes|semana|semanas|mañana|mañanas|verano|veranos|mes|meses)\\b', 'Nach todo steht ein Begleiter: todo el día, toda la noche, todos los días, todas las tardes …'],
+    ['\\btodo\\s+(?:la|los|las)\\b|\\btoda\\s+(?:el|los|las)\\b|\\btodos\\s+(?:el|la|las)\\b|\\btodas\\s+(?:el|la|los)\\b', 'todo gleicht sich an das Nomen an: todo el, toda la, todos los, todas las.'],
+  ],
+  'lo-adj': [
+    ['\\blo\\s+(?:buena|buenas|buenos|mala|malas|malos|bonita|bonitas|bonitos|divertida|divertidas|divertidos|importantes)\\b', 'Nach lo bleibt das Adjektiv männlich Singular: lo bueno, lo malo, lo bonito, lo importante.'],
+    ['\\blo\\s+(?:mejores|peores)\\b', 'lo mejor und lo peor bleiben im Singular.'],
+    ['\\blo\\s+mas\\b', 'más hat einen Akzent.'],
+    ['\\b(?:la|el|los|las)\\s+(?:mejor|peor)\\s+(?:fue|era|es)\\b', 'Das Beste / das Schlimmste heißt lo mejor / lo peor.'],
   ],
 };
 
 // Prüffragen zum Vergleich mit dem Beispiel, je Station (Schritt nach der automatischen Prüfung)
 export const COMPARE = {
-  numeros: ['Die Zahl ist als Wort geschrieben: 16–29 zusammen, ab 31 mit y.', 'Vor einem Nomen: cien, veintiún, doscientas (Angleichung).'],
-  adjetivos: ['Jedes Adjektiv passt in Geschlecht und Zahl zum Nomen.', 'Das Adjektiv steht hinter dem Nomen.'],
-  estar: ['Die Form von estar passt zur Person.', 'Ich habe estar für den Ort benutzt.'],
-  'ser-estar-hay': ['hay (es gibt) ohne el/la, estar für den Ort von etwas Bestimmtem, ser für Eigenschaften.', 'Die Verbformen passen zur Person.'],
-  'mucho-poco': ['mucho/poco vor einem Nomen passen sich an (muchas tiendas).', 'Nach einem Verb bleibt mucho/poco ohne Endung (estudio mucho).'],
-  'del-al': ['a + el = al, de + el = del; a la und de la bleiben getrennt.', 'Nach cerca, lejos, al lado steht de.'],
-  posesivos: ['mi/tu/su vor Singular, mis/tus/sus vor Plural.', 'nuestro/nuestra passt sich an das Nomen an.'],
-  'e-ie': ['Stammwechsel e → ie bei yo, tú, él, ellos (quiero), nicht bei nosotros und vosotros.', 'Nach querer/preferir + Verb steht der Infinitiv.'],
-  'o-ue': ['Stammwechsel o → ue bei yo, tú, él, ellos (puedo, cuesta), nicht bei nosotros und vosotros.', 'cuesta bei einer Sache, cuestan bei mehreren.'],
-  modales: ['Nach tener que, poder und querer steht der Infinitiv.', 'Das erste Verb passt zur Person (tengo que, tienes que …).'],
-  ir: ['Die Form von ir passt zur Person (voy, vas, va, vamos …).', 'ir a + el wird zu al.'],
-  hacer: ['yo hago, yo salgo (unregelmäßig in der yo-Form).', 'Die Form passt zur Person.'],
-  'c-qu': ['ca, co, cu – aber que, qui.', 'Akzente und Satzzeichen stimmen.'],
+  'imp-reg': ['Die Endung passt zur Person (-aba, -abas …; -ía, -ías …).', 'Akzente stehen richtig: -ábamos bei -ar, -ía in allen Personen bei -er/-ir.'],
+  'imp-irr': ['era, iba, veía passen zur Person (éramos, íbamos, veíamos …).', 'Die Akzente bei éramos, íbamos und veía sind gesetzt.'],
+  'imp-uso': ['Das Imperfecto beschreibt, wie etwas war oder was man immer wieder tat.', 'Ein Signalwort (antes, siempre, todos los días …) passt zur Zeitform.'],
+  'imp-refl': ['Das Reflexivpronomen passt zur Person (me, te, se, nos, os, se).', 'Das Pronomen steht vor dem Verb, die Verbform passt zur Person.'],
+  indef: ['Das Indefinido erzählt ein einzelnes, abgeschlossenes Ereignis.', 'Die Form passt zur Person und die Akzente stimmen (hablé, habló – aber fui, fue, vi).'],
+  'imp-indef': ['Hintergrund und Beschreibung stehen im Imperfecto, das neue Ereignis im Indefinido.', 'Signalwörter (de repente, un día, entonces, cuando) passen zur Zeitform.'],
+  todo: ['todo gleicht sich an das Nomen an (todo el, toda la, todos los, todas las).', 'Nach todo steht ein Begleiter.'],
+  'lo-adj': ['Nach lo bleibt das Adjektiv männlich Singular (lo bueno, lo bonito).', 'Mit Steigerung: lo mejor, lo peor, lo más + Adjektiv.'],
 };
 export const COMPARE_ALL = 'Akzente, ¿ … ? und ¡ … ! stimmen.';
 
@@ -403,7 +434,17 @@ const NUMW = 'cero uno una un dos tres cuatro cinco seis siete ocho nueve diez o
 const stem = (w) => plain(w.toLowerCase()).replace(/(es|s)$/, '').replace(/[aoe]$/, '');
 const KNOWN = new Set();
 const addKnown = (str) => { for (const m of String(str).matchAll(/\p{L}+/gu)) KNOWN.add(stem(m[0])); };
-FUNC.concat(NUMW).forEach(addKnown);
+// Grundwortschatz der Klassen 8 bis 10 (Alltag, Familie, Schule, Freizeit, Reisen), damit die Prüfung eigene Sätze nicht als „unbekannt“ abstempelt
+const BASE = 'abuelo abuela abuelos padre madre padres hermano hermana hermanos primo prima primos tío tía tíos familia amigo amiga amigos amigas chico chica chicos chicas niño niña niños niñas gente persona personas profesor profesora clase colegio instituto escuela casa piso habitación cocina jardín calle ciudad pueblo barrio centro parque plaza playa mar isla montaña campo río puerto hotel restaurante bar tienda mercado supermercado cine museo biblioteca estación aeropuerto autobús tren coche bici bicicleta avión barco viaje viajes vacaciones verano invierno primavera otoño día días noche noches mañana tarde tardes semana semanas mes año años hora horas minuto fin domingo sábado lunes martes miércoles jueves viernes ayer anoche hoy ahora luego después antes siempre nunca todavía ya pronto tarde temprano comida cena desayuno almuerzo pan queso leche agua café té fruta verdura carne pescado pizza helado bocadillo tapa tapas bebida bebidas dulce dinero euros euro precio móvil ordenador tele televisión música canción película películas libro libros foto fotos mensaje mensajes correo carta deporte fútbol baloncesto tenis natación piscina fiesta fiestas cumpleaños regalo juego juegos tiempo calor frío sol lluvia viento nieve cielo estrella estrellas luz color colores grande pequeño pequeña bonito bonita feo fea bueno buena malo mala nuevo nueva viejo vieja antiguo antigua moderno moderna joven jóvenes mayor simpático simpática divertido divertida aburrido aburrida cansado cansada contento contenta triste feliz tranquilo tranquila ruidoso ruidosa rápido lento largo larga corto corta alto alta bajo baja fácil difícil importante interesante especial diferente igual mismo mucho poco bastante demasiado muy más menos mejor peor mayor menor ser estar tener hacer ir venir ver mirar oír escuchar hablar decir contar preguntar contestar llamar llegar salir entrar volver llevar traer coger tomar comer beber cenar desayunar cocinar comprar vender pagar costar buscar encontrar perder olvidar recordar pensar creer saber conocer querer poder deber necesitar gustar encantar preferir empezar terminar acabar jugar bailar cantar nadar correr caminar viajar visitar pasear descansar dormir despertar levantar acostar lavar duchar vestir trabajar estudiar aprender enseñar leer escribir dibujar practicar ayudar esperar vivir nacer morir cambiar abrir cerrar poner dejar seguir parecer ocurrir pasar llover nevar sonar durar llamarse sentir sentirse gritar reír enfadar bañar quitar mandar probar dar'.split(' ');
+FUNC.concat(NUMW, BASE).forEach(addKnown);
+// Vergangenheitsformen: Imperfecto und Indefinido aller regelmäßigen Verben aus dem Grundwortschatz und dem Vokabelteil, dazu die unregelmäßigen Formen
+const IMPF = { ar: ['aba', 'abas', 'ábamos', 'abais', 'aban'], er: ['ía', 'ías', 'íamos', 'íais', 'ían'], ir: ['ía', 'ías', 'íamos', 'íais', 'ían'] };
+const INDF = { ar: ['é', 'aste', 'ó', 'amos', 'asteis', 'aron'], er: ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'], ir: ['í', 'iste', 'ió', 'imos', 'isteis', 'ieron'] };
+for (const inf of [...BASE, ...VOCAB.map((v) => v.es.toLowerCase().split(/[\s,(/]/)[0].replace(/se$/, ''))]) {
+  const m = inf.match(/^(\p{L}{2,}?)(ar|er|ir)$/u);
+  if (m) [...IMPF[m[2]], ...INDF[m[2]]].forEach((e) => addKnown(m[1] + e));
+}
+'fui fuiste fue fuimos fuisteis fueron estuve estuviste estuvo estuvimos estuvisteis estuvieron hice hiciste hizo hicimos hicisteis hicieron dije dijiste dijo dijimos dijisteis dijeron pude pudiste pudo pudimos pudisteis pudieron tuve tuviste tuvo tuvimos tuvisteis tuvieron vi viste vio vimos visteis vieron era eras éramos erais eran iba ibas íbamos ibais iban veía veías veíamos veíais veían hacía hacías hacíamos hacíais hacían'.split(' ').forEach(addKnown);
 for (const v of VOCAB) addKnown(v.es);
 for (const list of Object.values(EX)) for (const x of list) { if (x.model) addKnown(x.model); if (x.a) [].concat(x.a).forEach((y) => typeof y === 'string' && addKnown(y)); }
 for (const list of Object.values(EX2)) for (const x of list) { if (x.model) addKnown(x.model); if (x.t === 'cloze') addKnown(x.text.replace(/\{([^|}]*)\|[^}]*\}/g, '$1')); if (x.t === 'order') addKnown(x.a.join(' ')); }

@@ -35,10 +35,9 @@ und dann `http://localhost:8000` öffnen. (Direktes Öffnen der `index.html` per
 | `js/data/exercises3.js` | Erweiterter Aufgabenpool (Paso 1, 3 und 4 aller Stationen), wird am Ende von `exercises2.js` eingemischt. Gleiches Format wie dort; Musterlösungen der Schreibaufgaben müssen die eigene Prüfung bestehen |
 | `js/errors.js` | „Mis errores“: Fehlerspeicher, Abstände 1/3/7 Tage, Fehlerrunde mit neuen Aufgaben zur selben Regel |
 | `js/satzcheck.js` | Satzprüfung (Grammatik Paso 4 und Schreibaufgaben Schritt 4): Person und Bezug, Angleichung, Infinitiv, ser/estar/hay, Regeln je Station, Prüffragen zum Vergleich |
-| `js/data/hoeren.js` | Hörtexte, Wörterhilfe und Fragen (global, selektiv, detail) |
+| `js/data/lesen.js` | Lesetexte (eigene Texte), Wörterhilfe und Fragen (global, selektiv, detail) |
 | `js/data/schreiben.js` | Schreibaufgaben: Leitpunkte mit gestufter Hilfe, Textlupe zum Verbessern, Selbstcheck, typische Fehler |
 | `js/languagetool.js` | Sprachprüfung über LanguageTool (Adresse, Grenzen, deutsche Einordnung der Treffer) |
-| `audio/` | MP3s der Hörtexte (siehe `audio/README.md`) |
 | `js/store.js` | Punkte, Racha, Karteikasten, Abzeichen, Export/Import |
 
 ## Sprachprüfung mit LanguageTool
