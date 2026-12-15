@@ -4,30 +4,31 @@
 // Synonym-/Antonym-/Fremdsprachen-Hinweise (die stehen nur zum Lernen im Buch, nicht hier).
 //
 // Format identisch zu js/data/vocab.js, damit es sich direkt einfügen lässt:
-//   SECTIONS: { id, title, sub, page }   – id beginnt bewusst mit "u1-", damit js/views/vocab.js
-//                                          (isU1 = s.id.startsWith('u1')) die Sektion automatisch
-//                                          in den Wiederholungsteil "Wiederholung / Früherer Wortschatz" einsortiert.
+//   SECTIONS: { id, title, sub, page }   – id beginnt mit "b1", damit js/views/vocab.js
+//                                          (isU1 = s.id.startsWith('b1')) die Sektion automatisch
+//                                          in den Wiederholungsteil "Wiederholung, Band 1, früherer Wortschatz" einsortiert.
 //   RAW:      { sectionId: [[spanisch, deutsch], ...] }
 //
-// Einbau in js/data/vocab.js:
-//   import { REPASO_SECTIONS, REPASO_RAW } from './vocab-repaso-band1.js';
-//   SECTIONS.push(...REPASO_SECTIONS);
-//   Object.assign(RAW, REPASO_RAW);
-// (jeweils vor der Schleife, die VOCAB aus RAW befüllt)
+// Granularität bewusst pro Unidad (nicht pro Primer paso/Bloque), weil die Unidad-Grenzen anhand der
+// nummerierten Kapitelreiter im PDF eindeutig zu erkennen sind, die Bloque-Grenzen mitten im Fließtext dagegen
+// nicht zuverlässig aus der Erinnerung zu rekonstruieren waren. Bei Bedarf lässt sich das später anhand der
+// PDF-Seiten feiner in b1u1-pp/-a/-b usw. aufteilen.
+//
+// Einbau in js/data/vocab.js: siehe unten, Abschnitt "Band 1, Wiederholung" (bereits eingebaut).
 
 export const REPASO_SECTIONS = [
-  { id: 'u1-unidad1', title: 'U1 Unidad 1', sub: '¡Hola! ¿Qué tal? – sich vorstellen, Zahlen, Telefonnummer', page: 'Band I, S. 186–187' },
-  { id: 'u1-unidad2', title: 'U1 Unidad 2', sub: 'Familie, Freunde, Haustiere, Herkunft, Sprachen', page: 'Band I, S. 187–189' },
-  { id: 'u1-unidad3', title: 'U1 Unidad 3', sub: 'Stadt, Viertel, Wohnung, Wegbeschreibung', page: 'Band I, S. 190–193' },
-  { id: 'u1-unidad4', title: 'U1 Unidad 4', sub: 'Freizeit, Hobbys, Uhrzeit, Wochentage', page: 'Band I, S. 194–196' },
-  { id: 'u1-unidad5', title: 'U1 Unidad 5', sub: 'Schule, Schulsachen, Tagesablauf', page: 'Band I, S. 197–201' },
-  { id: 'u1-unidad6', title: 'U1 Unidad 6', sub: 'Feste, Einladungen, Essen und Einkaufen', page: 'Band I, S. 202–205' },
-  { id: 'u1-unidad7', title: 'U1 Unidad 7', sub: 'Reisen, Verkehrsmittel, Wetter, Urlaub', page: 'Band I, S. 206–209' },
-  { id: 'u1-unidad8', title: 'U1 Unidad 8', sub: 'Kleidung, Farben, Aussehen, im Geschäft', page: 'Band I, S. 210–212' },
+  { id: 'b1u1', title: 'U1 Unidad 1', sub: '¡Hola! ¿Qué tal? – sich vorstellen, Zahlen, Telefonnummer', page: 'Band I, S. 186–187' },
+  { id: 'b1u2', title: 'U1 Unidad 2', sub: 'Familie, Freunde, Haustiere, Herkunft, Sprachen', page: 'Band I, S. 187–189' },
+  { id: 'b1u3', title: 'U1 Unidad 3', sub: 'Stadt, Viertel, Wohnung, Wegbeschreibung', page: 'Band I, S. 190–193' },
+  { id: 'b1u4', title: 'U1 Unidad 4', sub: 'Freizeit, Hobbys, Uhrzeit, Wochentage', page: 'Band I, S. 194–196' },
+  { id: 'b1u5', title: 'U1 Unidad 5', sub: 'Schule, Schulsachen, Tagesablauf', page: 'Band I, S. 197–201' },
+  { id: 'b1u6', title: 'U1 Unidad 6', sub: 'Feste, Einladungen, Essen und Einkaufen', page: 'Band I, S. 202–205' },
+  { id: 'b1u7', title: 'U1 Unidad 7', sub: 'Reisen, Verkehrsmittel, Wetter, Urlaub', page: 'Band I, S. 206–209' },
+  { id: 'b1u8', title: 'U1 Unidad 8', sub: 'Kleidung, Farben, Aussehen, im Geschäft', page: 'Band I, S. 210–212' },
 ];
 
 export const REPASO_RAW = {
-  'u1-unidad1': [
+  'b1u1': [
     ['¡Hola!', 'Hallo!'],
     ['¿Qué tal?', "Wie geht's?"],
     ['¿Qué...?', 'Was...?'],
@@ -105,7 +106,7 @@ export const REPASO_RAW = {
     ['el taxi', 'das Taxi'],
     ['el animal', 'das Tier'],
   ],
-  'u1-unidad2': [
+  'b1u2': [
     ['el mundo', 'die Welt'],
     ['mi', 'mein/meine'],
     ['la ciudad', 'die Stadt'],
@@ -190,7 +191,7 @@ export const REPASO_RAW = {
     ['la bicicleta', 'das Fahrrad'],
     ['en bicicleta', 'mit dem Fahrrad'],
   ],
-  'u1-unidad3': [
+  'b1u3': [
     ['el primo/la prima', 'der Cousin/die Cousine'],
     ['¿Por qué...?', 'Warum...?'],
     ['preguntar', 'fragen'],
@@ -313,7 +314,7 @@ export const REPASO_RAW = {
     ['antiguo,-a', 'alt; altertümlich'],
     ['al final', 'zum Schluss; am Ende'],
   ],
-  'u1-unidad4': [
+  'b1u4': [
     ['aquí', 'hier'],
     ['terminar', 'beenden; enden'],
     ['la comida', 'das Essen'],
@@ -404,7 +405,7 @@ export const REPASO_RAW = {
     ['¿A qué hora...?', 'Um wie viel Uhr...?'],
     ['a la(s).../a la...', 'um...'],
   ],
-  'u1-unidad5': [
+  'b1u5': [
     ['recibir algo', 'etw. empfangen'],
     ['el mensaje', 'die Nachricht'],
     ['tener que hacer algo', 'etw. tun müssen'],
@@ -549,7 +550,7 @@ export const REPASO_RAW = {
     ['el pie', 'der Fuß'],
     ['estar de acuerdo', 'einverstanden sein'],
   ],
-  'u1-unidad6': [
+  'b1u6': [
     ['el mes', 'der Monat'],
     ['Nochevieja', 'Silvester'],
     ['empezar (-ie-)', 'anfangen; beginnen'],
@@ -664,7 +665,7 @@ export const REPASO_RAW = {
     ['especial', 'besonders'],
     ['el tiramisú', 'das Tiramisu'],
   ],
-  'u1-unidad7': [
+  'b1u7': [
     ['el refresco', 'das Erfrischungsgetränk'],
     ['caliente', 'warm; heiß'],
     ['salado,-a', 'salzig'],
@@ -787,7 +788,7 @@ export const REPASO_RAW = {
     ['hacer senderismo', 'wandern'],
     ['durante (+ sust.)', 'während (+ Subst.)'],
   ],
-  'u1-unidad8': [
+  'b1u8': [
     ['pasar', 'geschehen; passieren'],
     ['el vestido', 'das Kleid'],
     ['el abrigo', 'der Mantel'],
