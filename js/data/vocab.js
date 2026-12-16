@@ -8,16 +8,18 @@
 // Aktuell: Band 2, Unidad 1. Die Abschnitte tragen den Namen der Lehrbuchteile.
 export const CURRENT = { band: 'Band 2', unit: 'Unidad 1', title: 'Lugares de vacaciones' };
 
-// Wiederholung: Wortschatz aus Band 1 (Unidad 1–8, je Primer paso, Bloque A, Bloque B).
-// Die Wörter folgen; bis dahin zeigt die Seite nur die Einteilung. Beim Befüllen:
-// Abschnitte als { id: 'b1u1-pp', ... } in SECTIONS aufnehmen (id beginnt mit 'b1') und aus PLAN_BAND1 entfernen.
-export const PLAN_BAND1 = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ unit: n, parts: ['Primer paso', 'Bloque A', 'Bloque B'] }));
+// Wiederholung: Wortschatz aus Band 1 (Unidad 1–8). Komplett eingetragen in vocab-repaso-band1.js
+// (Hauptvokabeln aus dem Vocabulario-Teil des Lehrwerks, Granularität je Unidad). PLAN_BAND1 ist damit leer.
+export const PLAN_BAND1 = [];
+
+import { REPASO_SECTIONS, REPASO_RAW } from './vocab-repaso-band1.js';
 
 export const SECTIONS = [
   { id: 'primer', title: 'Primer paso', sub: 'Regionen, Küste, Essen', page: 'S. 192' },
   { id: 'a', title: 'Bloque A', sub: 'Bilbao früher und heute', page: 'S. 192–193' },
   { id: 'b', title: 'Bloque B', sub: 'Mallorca, Aussicht, Gefühle, Erzählen', page: 'S. 193–194' },
   { id: 'nav', title: 'Navidad', sub: 'Weihnachtswortschatz (Vocabulario de Navidad)', page: 'Arbeitsblatt' },
+  ...REPASO_SECTIONS,
 ];
 
 const RAW = {
@@ -189,6 +191,8 @@ const RAW = {
     ['el correo electrónico', 'die E-Mail'],
   ],
 };
+
+Object.assign(RAW, REPASO_RAW);
 
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
