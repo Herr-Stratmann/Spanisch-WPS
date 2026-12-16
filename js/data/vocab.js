@@ -18,7 +18,7 @@ export const SECTIONS = [
   { id: 'primer', title: 'Primer paso', sub: 'Regionen, Küste, Essen', page: 'S. 192' },
   { id: 'a', title: 'Bloque A', sub: 'Bilbao früher und heute', page: 'S. 192–193' },
   { id: 'b', title: 'Bloque B', sub: 'Mallorca, Aussicht, Gefühle, Erzählen', page: 'S. 193–194' },
-  { id: 'nav', title: 'Navidad', sub: 'Weihnachtswortschatz (Vocabulario de Navidad)', page: 'Arbeitsblatt' },
+  { id: 'nav', title: 'Navidad', sub: 'Weihnachtswortschatz', page: 'Arbeitsblatt' },
   ...REPASO_SECTIONS,
 ];
 

@@ -698,3 +698,4 @@ body.typing .write-split textarea.write { height: auto; min-height: 200px; }
 .user-text { white-space: pre-wrap; }
 
 .zufall select { min-height: 44px; font: inherit; margin: 0 8px 8px 0; }
+.sec-body .meter { flex: none; min-height: 8px; }
