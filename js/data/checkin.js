@@ -42,6 +42,9 @@ export const CHECKIN_ITEMS = [
   { topic: 'vocab:b', type: 'mc', q: '<i>increíble</i> = ?', options: ['unglaublich', 'seltsam', 'schwierig', 'neugierig'], a: 'unglaublich' },
   { topic: 'vocab:b', type: 'mc', q: '<i>de pronto</i> = ?', options: ['plötzlich', 'früher', 'während', 'ziemlich'], a: 'plötzlich' },
   { topic: 'vocab:b', type: 'mc', q: '<i>darse cuenta de algo</i> = ?', options: ['etwas bemerken', 'etwas vergessen', 'etwas schicken', 'etwas ausziehen'], a: 'etwas bemerken' },
+  { topic: 'vocab:nav', type: 'mc', q: '<i>la Nochevieja</i> = ?', options: ['Silvester', 'Heiligabend', 'Neujahr', 'Weihnachten'], a: 'Silvester' },
+  { topic: 'vocab:nav', type: 'mc', q: '<i>el villancico</i> = ?', options: ['das Weihnachtslied', 'die Kerze', 'der Schal', 'das Geschenk'], a: 'das Weihnachtslied' },
+  { topic: 'vocab:nav', type: 'mc', q: '<i>gastar una broma</i> passt zu …', options: ['dem Tag der Inocentes', 'dem Dreikönigstag', 'Silvester', 'Heiligabend'], a: 'dem Tag der Inocentes' },
 ];
 
 // Selbsteinschätzung für Lesen und Schreiben (1 = noch unsicher, 2 = geht so, 3 = sicher)

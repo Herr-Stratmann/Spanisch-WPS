@@ -189,6 +189,42 @@ export const TEXTS = [
       ],
     },
   },
+  {
+    id: 'navidad-abuela', title: 'Texto 6: La Navidad en casa de la abuela', theme: 'Weihnachten und Silvester in Spanien', resumenId: 'resumen-navidad',
+    intro: 'Lola erzählt, wie sie die Weihnachtszeit verbringt.',
+    notes: [['gastar bromas', 'Streiche spielen'], ['jugar a la lotería', 'Lotto spielen'], ['¡A ver si nos toca el gordo!', 'Hoffentlich gewinnen wir den Hauptgewinn!'], ['esperar algo', 'auf etw. hoffen']],
+    lines: [
+      { t: 'Hola, me llamo Lola y tengo doce años. Hoy es 24 de diciembre, la Nochebuena.' },
+      { t: 'En mi casa ya tenemos el árbol de Navidad y el nacimiento. Mi madre pone velas y una flor de pascua en el salón. Toda la ciudad está llena de luces.' },
+      { t: 'Mi padre siempre juega a la lotería de Navidad. Dice: «¡A ver si nos toca el gordo!», pero nunca gana.' },
+      { t: 'Por la tarde vamos a casa de mi abuela. Ella vive en el campo y prepara un pavo enorme para toda la familia. También hay marisco, pero a mí no me gusta.' },
+      { t: 'Después de la cena comemos turrón y polvorones. ¡Me encantan! Mis primos y yo cantamos villancicos con la zambomba hasta casi medianoche.' },
+      { t: 'El 28 de diciembre es el día de los Inocentes. Mi hermano y yo gastamos bromas a toda la familia. ¡Qué risa!' },
+      { t: 'En Nochevieja tomamos las doce uvas con las campanadas y brindamos con cava. Luego hay fiesta.' },
+      { t: 'El 5 de enero voy con mi abuela a la cabalgata de Reyes. Los Reyes Magos traen caramelos y muchos regalos. Al día siguiente abro mis regalos y espero unos videojuegos.' },
+      { t: 'Me gusta mucho la Navidad, porque paso mucho tiempo con mi familia.' },
+    ],
+    q: {
+      global: [
+        { t: 'mc', q: 'Worum geht es im Text?', o: ['Lola erzählt von Weihnachten, Silvester und dem Dreikönigstag in ihrer Familie.', 'Lola plant eine Reise nach Chile.', 'Lola beschreibt ihre Schule.'] },
+        { t: 'mc', q: 'Wie findet Lola die Weihnachtszeit?', o: ['Sie mag sie sehr, weil sie Zeit mit der Familie verbringt.', 'Sie findet sie langweilig.', 'Sie ist froh, wenn sie vorbei ist.'] },
+      ],
+      selektiv: [
+        { t: 'mc', q: 'Wo feiert Lola den Heiligabend?', o: ['bei ihrer Großmutter auf dem Land', 'zu Hause in der Stadt', 'bei Freunden'] },
+        { t: 'mc', q: 'Was isst Lola an Heiligabend nicht gern?', o: ['Meeresfrüchte', 'Truthahn', 'Nougat'] },
+        { t: 'gap', q: 'In welcher Zeile steht, was an Silvester passiert? Schreib die Zeilennummer.', a: ['7'] },
+        { t: 'mc', q: 'Was macht Lola am 5. Januar?', o: ['Sie geht mit ihrer Großmutter zum Dreikönigsumzug.', 'Sie fliegt nach Chile.', 'Sie geht zur Schule.'] },
+      ],
+      detail: [
+        { t: 'mc', q: 'Was sagt Lolas Vater über die Lotterie? (Zeile 3)', o: ['Er hofft auf den Hauptgewinn, gewinnt aber nie.', 'Er gewinnt jedes Jahr.', 'Er mag keine Lotterie.'] },
+        { t: 'mc', q: 'Was machen Lola und ihre Cousins am Abend des 24. Dezember? (Zeile 5)', o: ['Sie singen Weihnachtslieder.', 'Sie gehen früh schlafen.', 'Sie öffnen die Geschenke.'] },
+        { t: 'mc', q: 'Was ist der „día de los Inocentes“? (Zeile 6)', o: ['Ein Tag, an dem man Streiche spielt.', 'Ein Tag, an dem man Geschenke bekommt.', 'Ein Tag, an dem man in die Kirche geht.'] },
+        { t: 'mc', q: 'Wie heißt „nacimiento“ hier? (Zeile 2)', o: ['die Weihnachtskrippe', 'die Geburtstagsfeier', 'das Weihnachtslied'] },
+        { t: 'gap', q: 'Zu Silvester essen alle zwölf ___ zu den Glockenschlägen.', a: ['uvas', 'Weintrauben', 'Trauben'] },
+        { t: 'gap', q: 'Lola wünscht sich ___ (Zeile 8).', a: ['videojuegos', 'unos videojuegos', 'Videospiele'] },
+      ],
+    },
+  },
 ];
 
 export const textById = (id) => TEXTS.find((t) => t.id === id);
