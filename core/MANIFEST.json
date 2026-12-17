@@ -33,7 +33,7 @@
   "js/reco.js": "a95307f306131006",
   "js/runtime.js": "c2573d52d6b4e3a1",
   "js/store.js": "e73b77da6d9043bb",
-  "js/tasks.js": "f8ecc12353a0051a",
+  "js/tasks.js": "12b877df91ec01e3",
   "js/ui.js": "0ed59826c7a9b0d7",
   "js/update.js": "3f71bb247ab925c0",
   "js/version.js": "8cb66e600ccda2d1",
@@ -61,7 +61,7 @@
   "schema/aufgaben.schema.json": "ccd0c594bd78123a",
   "schema/vocab.schema.json": "8eb705eb85b66f57",
   "tools/build_audio.py": "313851df2e0f4244",
-  "tools/pruefen.mjs": "0661157bfcb8f322",
+  "tools/pruefen.mjs": "65daacac0faa458e",
   "tools/stamp.py": "5c42b3f554785aaa",
   "tools/sync-core.mjs": "9b4c59a6e9d8a32f"
  }

@@ -607,7 +607,6 @@ export const REPASO_RAW = {
 
   'b1u6-pp': [
     ['el mes', 'der Monat'],
-    ['Nochevieja', 'Silvester'],
     ['empezar (-ie-)', 'anfangen; beginnen'],
     ['la Navidad', 'Weihnachten'],
     ['el curso', 'der Kurs; der Unterricht'],
