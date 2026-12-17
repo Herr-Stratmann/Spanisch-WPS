@@ -25,6 +25,9 @@ und dann `http://localhost:8000` öffnen. (Direktes Öffnen der `index.html` per
 
 ## Inhalte bearbeiten
 
+Arbeitsregeln (Kern oder Seite? Prüfen, Freigabe): `CLAUDE.md`. Technik steckt in `core/` (aus dem Kern-Repo, nie von Hand ändern).
+
+
 | Datei | Inhalt |
 | --- | --- |
 | `core/` | Technik aus dem gemeinsamen Kern (`lernseite_kern`): Antwortprüfung, Fortschritt, Ansichten, Design, Prüfskript. Wird nur per `node core/tools/sync-core.mjs` aktualisiert, nie von Hand geändert |
@@ -35,7 +38,7 @@ und dann `http://localhost:8000` öffnen. (Direktes Öffnen der `index.html` per
 | `js/data/exercises.js` | Grammatikübungen je Station (Lücken, Auswahl, Konjugationstabellen), Zahlengenerator |
 | `js/data/exercises2.js` | Weitere Aufgaben je Station, nach Paso geordnet: Zuordnen, Wörter ordnen, Sätze aus Bausteinen bilden, Satzbaukasten, Lückentexte (auch mit Wortkasten), Fehler verbessern, umformen, eigene Sätze schreiben |
 | `js/data/exercises3.js` | Erweiterter Aufgabenpool (Paso 1, 3 und 4 aller Stationen), wird am Ende von `exercises2.js` eingemischt. Gleiches Format wie dort; Musterlösungen der Schreibaufgaben müssen die eigene Prüfung bestehen |
-| `js/satzcheck.js` | Satzprüfung (Grammatik Paso 4 und Schreibaufgaben Schritt 4): Person und Bezug, Angleichung, Infinitiv, ser/estar/hay, Regeln je Station, Prüffragen zum Vergleich |
+| `js/satz-rules.js` | Seitenspezifische Regeln der Satzprüfung (Technik im Kern: `core/langpacks/es/satzcheck.js`) |
 | `js/data/lesen.js` | Lesetexte (eigene Texte), Wörterhilfe und Fragen (global, selektiv, detail) |
 | `js/data/schreiben.js` | Schreibaufgaben: Leitpunkte mit gestufter Hilfe, Textlupe zum Verbessern, Selbstcheck, typische Fehler |
 
