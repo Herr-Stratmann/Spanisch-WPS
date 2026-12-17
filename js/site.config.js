@@ -2,7 +2,8 @@
 import { profile as es } from '../core/langpacks/es/profile.js';
 import { profile as de } from '../core/langpacks/de/profile.js';
 import * as languagetool from '../core/langpacks/es/languagetool.js';
-import * as satz from './satzcheck.js';
+import { createSatzcheck } from '../core/langpacks/es/satzcheck.js';
+import { rules as satzRules } from './satz-rules.js';
 import * as topics from './data/topics.js';
 import * as vocab from './data/vocab.js';
 import * as exercises from './data/exercises.js';
@@ -61,6 +62,6 @@ export const config = {
     aboutText: 'Diese Lernseite begleitet den Wahlpflichtkurs Spanisch (Klasse 9/10) und orientiert sich am Lehrwerk ¡A tope! (Band 2, Unidad 1). Alle Übungen und Texte sind eigens für diese Seite geschrieben; Aufgaben oder Texte aus dem Lehrwerk werden nicht übernommen. Die Seite wurde mit Unterstützung von Claude (KI-Assistent von Anthropic) erstellt und fachlich geprüft.',
   },
   badges: BADGES,
-  lang: { profile: es, native: de, languagetool, satz },
+  lang: { profile: es, native: de, languagetool, satz: createSatzcheck({ VOCAB: vocab.VOCAB, EX: exercises.EX, EX2: exercises2.EX2, rules: satzRules }) },
   data: { topics, vocab: { ...vocab, PLAN_OLD: vocab.PLAN_BAND1 }, exercises, exercises2, checkin, hoeren: lesen, schreiben },
 };
