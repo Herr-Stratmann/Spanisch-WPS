@@ -62,7 +62,7 @@
   "schema/vocab.schema.json": "8eb705eb85b66f57",
   "tools/build_audio.py": "313851df2e0f4244",
   "tools/pruefen.mjs": "1ac0a45634f00c6f",
-  "tools/stamp.py": "a6dde2371b6bcddd",
+  "tools/stamp.py": "5c42b3f554785aaa",
   "tools/sync-core.mjs": "9b4c59a6e9d8a32f"
  }
 }
