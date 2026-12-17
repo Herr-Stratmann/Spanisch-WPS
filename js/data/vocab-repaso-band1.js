@@ -143,7 +143,7 @@ export const REPASO_RAW = {
     ['el hermano/la hermana', 'der Bruder/die Schwester'],
     ['los hermanos', 'die Geschwister'],
     ['el mejor amigo/la mejor amiga', 'der beste Freund/die beste Freundin'],
-    ['la mascota', 'das Haustier'],
+    ['la mascota (Haustier)', 'das Haustier'],
     ['el abuelo/la abuela', 'der Großvater/die Großmutter'],
     ['los abuelos', 'die Großeltern'],
     ['el tío/la tía', 'der Onkel/die Tante'],
