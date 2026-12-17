@@ -27,18 +27,17 @@ und dann `http://localhost:8000` öffnen. (Direktes Öffnen der `index.html` per
 
 | Datei | Inhalt |
 | --- | --- |
+| `core/` | Technik aus dem gemeinsamen Kern (`lernseite_kern`): Antwortprüfung, Fortschritt, Ansichten, Design, Prüfskript. Wird nur per `node core/tools/sync-core.mjs` aktualisiert, nie von Hand geändert |
+| `js/site.config.js` | Alles, was diese Seite ausmacht: Seitenkennung, Lernstand-Schlüssel, Linien (L V G T), Lesen statt Hören, Texte, Abzeichen, Datenmodule |
 | `js/data/vocab.js` | Vokabeln je Abschnitt/Thema |
 | `js/data/topics.js` | Grammatikthemen mit Kurzerklärung, Fundstelle und Ich-kann-Satz, Checkliste |
 | `js/data/checkin.js` | Aufgaben des Check-ins |
 | `js/data/exercises.js` | Grammatikübungen je Station (Lücken, Auswahl, Konjugationstabellen), Zahlengenerator |
 | `js/data/exercises2.js` | Weitere Aufgaben je Station, nach Paso geordnet: Zuordnen, Wörter ordnen, Sätze aus Bausteinen bilden, Satzbaukasten, Lückentexte (auch mit Wortkasten), Fehler verbessern, umformen, eigene Sätze schreiben |
 | `js/data/exercises3.js` | Erweiterter Aufgabenpool (Paso 1, 3 und 4 aller Stationen), wird am Ende von `exercises2.js` eingemischt. Gleiches Format wie dort; Musterlösungen der Schreibaufgaben müssen die eigene Prüfung bestehen |
-| `js/errors.js` | „Mis errores“: Fehlerspeicher, Abstände 1/3/7 Tage, Fehlerrunde mit neuen Aufgaben zur selben Regel |
 | `js/satzcheck.js` | Satzprüfung (Grammatik Paso 4 und Schreibaufgaben Schritt 4): Person und Bezug, Angleichung, Infinitiv, ser/estar/hay, Regeln je Station, Prüffragen zum Vergleich |
 | `js/data/lesen.js` | Lesetexte (eigene Texte), Wörterhilfe und Fragen (global, selektiv, detail) |
 | `js/data/schreiben.js` | Schreibaufgaben: Leitpunkte mit gestufter Hilfe, Textlupe zum Verbessern, Selbstcheck, typische Fehler |
-| `js/languagetool.js` | Sprachprüfung über LanguageTool (Adresse, Grenzen, deutsche Einordnung der Treffer) |
-| `js/store.js` | Punkte, Racha, Karteikasten, Abzeichen, Export/Import |
 
 ## Sprachprüfung mit LanguageTool
 
@@ -46,7 +45,7 @@ Bei den Schreibaufgaben (Schritt 4 „Revisar“) können die SuS ihren Text mit
 
 - Der Text wird nur auf Knopfdruck und nach einer Zustimmung an `api.languagetool.org` geschickt. Die SuS werden gebeten, keine echten Namen, Adressen oder Telefonnummern zu schreiben.
 - Öffentliche API ohne Schlüssel: 20 Anfragen pro Minute und IP. Im Schulnetz teilen sich oft alle Geräte eine IP; bei Überlastung erscheint ein Hinweis, und die typischen Fehler aus dem Unterricht werden trotzdem geprüft.
-- Mit einer eigenen LanguageTool-Instanz `LT_URL` in `js/languagetool.js` ändern.
+- Mit einer eigenen LanguageTool-Instanz `LT_URL` in `langpacks/es/languagetool.js` des Kern-Repos ändern, dann Kern neu synchronisieren.
 
 ## Mis errores
 
@@ -83,3 +82,11 @@ Jede Station hat vier Lernschritte (Pasos). Alle sind frei wählbar; die Seite e
 | 4 Producir | selbst formulieren | kurze Schreibaufträge; die Seite prüft, ob die geübte Form vorkommt, sucht typische Fehler (`js/satzcheck.js`), danach Vergleich mit einem Beispiel und Prüffragen; optional LanguageTool |
 
 Die Formate orientieren sich an den Aufgabentypen von Schülerbuch und Cuaderno, die Inhalte sind eigene.
+
+## Prüfen
+
+```
+node core/tools/pruefen.mjs tools/pruefen-adapter.mjs
+```
+
+Prüft Vokabeln, Aufgaben und Satzprüfung der Seite. Exit-Code 1 bei Fehlern.
